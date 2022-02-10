@@ -19,6 +19,15 @@
       - traceroute
       - nethogs
 
+- name: PPA stuff
+  apt:
+    state: latest
+    force_apt_get: yes
+    name:
+      - ca-certificates
+      - curl
+      - gnupg
+
 - name: Programming/Sysadmin stuff
   apt:
     state: latest

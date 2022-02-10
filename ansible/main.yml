@@ -5,8 +5,9 @@
     group: pi
     user_id: 1000
     base_dir: /home/pi
-    docker_compose_version: 1.25.4
-    docker_compose_checksum: sha256:542e93b1d5106d2769b325f60ba9a0ba087bb96e30dc2c1cb026f0cb642e9aed
+    docker_compose_version: v2.2.3
+    docker_compose_checksum: sha256:0818fe399fa45e0d0c488ffe62a75e1a9a5b75953d3a38c4e6d12c16d25a27dc
   roles:
     - base
     - emacs
+    - docker
