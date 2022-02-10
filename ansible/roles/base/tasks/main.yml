@@ -1,0 +1,45 @@
+---
+- name: Install basic stuff
+  apt:
+    state: latest
+    update_cache: yes
+    force_apt_get: yes
+    name:
+      - jq
+
+- name: Install networking stuff
+  apt:
+    state: latest
+    force_apt_get: yes
+    name:
+      - wireshark
+      - tcpdump
+      - curl
+      - netcat
+      - traceroute
+      - nethogs
+
+- name: Programming/Sysadmin stuff
+  apt:
+    state: latest
+    force_apt_get: yes
+    name:
+      - golang
+      - ghc
+      - gcc
+      - htop
+      - git
+      - python3
+
+- name: Random stuff
+  apt:
+    state: latest
+    force_apt_get: yes
+    name:
+      - sl
+      - cowsay
+
+- name: Install basic python libraries
+  pip:
+    executable: pip3
+    requirements: "{{role_path}}/files/requirements.pip"

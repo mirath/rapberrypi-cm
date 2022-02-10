@@ -1,0 +1,45 @@
+---
+- name: Install Emacs
+  apt:
+    name: emacs
+    state: latest
+
+- name: Create Emacs backups folder
+  file:
+    dest: "{{base_dir}}/.emacs.d/backups"
+    state: directory
+    owner: "{{user}}"
+    group: "{{group}}"
+
+- name: Create Emacs autosaves folder
+  file:
+    dest: "{{base_dir}}/.emacs.d/autosaves"
+    state: directory
+    owner: "{{user}}"
+    group: "{{group}}"
+
+- name: Delete default elpa directory
+  file:
+    dest: "{{base_dir}}/.emacs.d/elpa"
+    state: absent
+
+- name: Delete default init.el file
+  file:
+    dest: "{{base_dir}}/.emacs.d/init.el"
+    state: absent
+
+- name: Setup init.el
+  file:
+    dest: "{{base_dir}}/.emacs.d/init.el"
+    src:  "{{role_path}}/files/init.el"
+    state: link
+    owner: "{{user}}"
+    group: "{{group}}"
+
+- name: Setup Emacs packages
+  file:
+    dest: "{{base_dir}}/.emacs.d/elpa"
+    src:  "{{role_path}}/files/elpa"
+    state: link
+    owner: "{{user}}"
+    group: "{{group}}"

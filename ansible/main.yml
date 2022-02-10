@@ -1,0 +1,12 @@
+---
+- hosts: localhost
+  vars:
+    user: pi
+    group: pi
+    user_id: 1000
+    base_dir: /home/pi
+    docker_compose_version: 1.25.4
+    docker_compose_checksum: sha256:542e93b1d5106d2769b325f60ba9a0ba087bb96e30dc2c1cb026f0cb642e9aed
+  roles:
+    - base
+    - emacs
