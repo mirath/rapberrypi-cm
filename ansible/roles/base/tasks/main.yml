@@ -39,6 +39,7 @@
       - htop
       - git
       - python3
+      - python3-pip
 
 - name: Random stuff
   apt:
@@ -53,9 +54,14 @@
     executable: pip3
     requirements: "{{role_path}}/files/requirements.pip"
 
-#- name: Fix mouse lag in Raspbian
-#  lineinfile:
-#    path: /boot/cmdline.txt
-#    regexp: "^(.*)$"
-#    line: '\1 usbhid.mousepoll={{mouse_polling}}'
-#    backrefs: yes
+- name: Set console size
+  ansible.builtin.command: setfont /usr/share/consolefonts/Lat7-Terminus32x16.psf.gz
+
+- name: Set locale
+  ansible.builtin.command: localectl set-locale en_US.UTF-8
+
+- name: Set keyboard layout
+  ansible.builtin.command: localectl set-keymap us
+
+- name: Set keyboard layour (X11)
+  ansible.builtin.command: localectl set-x11-keymap en_US.UTF-8
