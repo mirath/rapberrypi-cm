@@ -52,3 +52,10 @@
   pip:
     executable: pip3
     requirements: "{{role_path}}/files/requirements.pip"
+
+#- name: Fix mouse lag in Raspbian
+#  lineinfile:
+#    path: /boot/cmdline.txt
+#    regexp: "^(.*)$"
+#    line: '\1 usbhid.mousepoll={{mouse_polling}}'
+#    backrefs: yes
