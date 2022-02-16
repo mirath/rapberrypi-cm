@@ -1,0 +1,71 @@
+packages:
+  jq:
+    default:
+      name: jq
+
+  tcpdump:
+    default:
+      name: tcpdump
+
+  netcat:
+    default:
+      name: netcat
+    Archlinux:
+      name: gnu-netcat
+
+  traceroute:
+    default:
+      name: traceroute
+
+  nethogs:
+    default:
+      name: nethogs
+
+  curl:
+    default:
+      name: curl
+
+  ca-certificates:
+    default:
+      name: ca-certificates
+
+  gnupg:
+    default:
+      name: gnupg
+
+  git:
+    default:
+      name: git
+
+  htop:
+    default:
+      name: htop
+
+  python3:
+    default:
+      name: python3
+
+  pip3:
+    default:
+      name: python3-pip
+
+  sl:
+    default:
+      name: sl
+
+  cowsay:
+    default:
+      name: cowsay
+
+  gcc:
+    default:
+      name: gcc
+
+  ghc:
+    default:
+      name: ghc
+
+  golang:
+    default:
+      name: golang
+

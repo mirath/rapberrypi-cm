@@ -1,53 +1,46 @@
 ---
 - name: Install basic stuff
-  apt:
+  package:
     state: latest
-    update_cache: yes
-    force_apt_get: yes
     name:
-      - jq
+      - "{{packages['jq'] | get_package_name(ansible_distribution)}}"
 
 - name: Install networking stuff
-  apt:
+  package:
     state: latest
-    force_apt_get: yes
     name:
-      - wireshark
-      - tcpdump
-      - curl
-      - netcat
-      - traceroute
-      - nethogs
+      - "{{packages['tcpdump'] | get_package_name(ansible_distribution)}}"
+      - "{{packages['curl'] | get_package_name(ansible_distribution)}}"
+      - "{{packages['netcat'] | get_package_name(ansible_distribution)}}"
+      - "{{packages['traceroute'] | get_package_name(ansible_distribution)}}"
+      - "{{packages['nethogs'] | get_package_name(ansible_distribution)}}"
 
 - name: PPA stuff
-  apt:
+  package:
     state: latest
-    force_apt_get: yes
     name:
-      - ca-certificates
-      - curl
-      - gnupg
+      - "{{packages['ca-certificates'] | get_package_name(ansible_distribution)}}"
+      - "{{packages['gnupg'] | get_package_name(ansible_distribution)}}"
 
 - name: Programming/Sysadmin stuff
-  apt:
+  package:
     state: latest
-    force_apt_get: yes
     name:
-      - golang
-      - ghc
-      - gcc
-      - htop
-      - git
-      - python3
-      - python3-pip
+      - "{{packages['golang'] | get_package_name(ansible_distribution)}}"
+      - "{{packages['ghc'] | get_package_name(ansible_distribution)}}"
+      - "{{packages['htop'] | get_package_name(ansible_distribution)}}"
+      - "{{packages['git'] | get_package_name(ansible_distribution)}}"
+      - "{{packages['python3'] | get_package_name(ansible_distribution)}}"
+      - "{{packages['pip3'] | get_package_name(ansible_distribution)}}"
+      - "{{packages['gcc'] | get_package_name(ansible_distribution)}}"
 
 - name: Random stuff
-  apt:
+  package:
     state: latest
     force_apt_get: yes
     name:
-      - sl
-      - cowsay
+      - "{{packages['sl'] | get_package_name(ansible_distribution)}}"
+      - "{{packages['cowsay'] | get_package_name(ansible_distribution)}}"
 
 - name: Install basic python libraries
   pip:
