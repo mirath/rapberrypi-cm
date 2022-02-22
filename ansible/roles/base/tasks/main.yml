@@ -1,46 +1,60 @@
 ---
+- name: non-root group
+  group:
+    name: "{{group}}"
+
+- name: non-root user
+  user:
+    name: "{{user}}"
+    group: "{{group}}"
+    shell: "{{shell}}"
+    home: "{{base_dir}}"
+    password: "{{nonroot_pass}}"
+
+- name: root pass
+  user:
+    name: root
+    password: "{{root_pass}}"
+
 - name: Install basic stuff
   package:
     state: latest
     name:
-      - "{{packages['jq'] | get_package_name(ansible_distribution)}}"
+      - "{{packages.jq | pkg_name}}"
 
 - name: Install networking stuff
   package:
     state: latest
     name:
-      - "{{packages['tcpdump'] | get_package_name(ansible_distribution)}}"
-      - "{{packages['curl'] | get_package_name(ansible_distribution)}}"
-      - "{{packages['netcat'] | get_package_name(ansible_distribution)}}"
-      - "{{packages['traceroute'] | get_package_name(ansible_distribution)}}"
-      - "{{packages['nethogs'] | get_package_name(ansible_distribution)}}"
+      - "{{packages.tcpdump | pkg_name}}"
+      - "{{packages.curl | pkg_name}}"
+      - "{{packages.netcat | pkg_name}}"
+      - "{{packages.traceroute | pkg_name}}"
+      - "{{packages.nethogs | pkg_name}}"
 
 - name: PPA stuff
   package:
     state: latest
     name:
-      - "{{packages['ca-certificates'] | get_package_name(ansible_distribution)}}"
-      - "{{packages['gnupg'] | get_package_name(ansible_distribution)}}"
+      - "{{packages.cacertificates | pkg_name}}"
+      - "{{packages.gnupg | pkg_name}}"
 
 - name: Programming/Sysadmin stuff
   package:
     state: latest
     name:
-      - "{{packages['golang'] | get_package_name(ansible_distribution)}}"
-      - "{{packages['ghc'] | get_package_name(ansible_distribution)}}"
-      - "{{packages['htop'] | get_package_name(ansible_distribution)}}"
-      - "{{packages['git'] | get_package_name(ansible_distribution)}}"
-      - "{{packages['python3'] | get_package_name(ansible_distribution)}}"
-      - "{{packages['pip3'] | get_package_name(ansible_distribution)}}"
-      - "{{packages['gcc'] | get_package_name(ansible_distribution)}}"
+      - "{{packages.htop | pkg_name}}"
+      - "{{packages.git | pkg_name}}"
+      - "{{packages.python3 | pkg_name}}"
+      - "{{packages.pip3 | pkg_name}}"
+      - "{{packages.gcc | pkg_name}}"
 
 - name: Random stuff
   package:
     state: latest
-    force_apt_get: yes
     name:
-      - "{{packages['sl'] | get_package_name(ansible_distribution)}}"
-      - "{{packages['cowsay'] | get_package_name(ansible_distribution)}}"
+      - "{{packages.sl | pkg_name}}"
+      - "{{packages.cowsay | pkg_name}}"
 
 - name: Install basic python libraries
   pip:
@@ -55,6 +69,3 @@
 
 - name: Set keyboard layout
   ansible.builtin.command: localectl set-keymap us
-
-- name: Set keyboard layour (X11)
-  ansible.builtin.command: localectl set-x11-keymap en_US.UTF-8

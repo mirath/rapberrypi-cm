@@ -3,12 +3,14 @@
 from jinja2.filters import pass_environment
 
 from ansible.errors import AnsibleFilterError
+from ansible.module_utils.facts.system.distribution import Distribution, os
 
-def get_package_info(package_info, distribution, key='name'):
+distribution = Distribution(os).get_distribution_facts()['distribution']
+
+def get_package_info(package_info, key='name'):
   '''
   Get the package information base on the Linux distribution
   '''
-
   dist_keys = package_info.get(distribution, None)
   if dist_keys == None:
     dist_keys = package_info['default']
@@ -17,7 +19,7 @@ def get_package_info(package_info, distribution, key='name'):
 class FilterModule(object):
   def filters(self):
     return {
-      'get_package_info': get_package_info,
-      'get_package_name': lambda pi, dist: get_package_info(pi, dist, key='name'),
-      'get_package_service': lambda pi, dist: get_package_info(pi, dist, key='service'),
+      'pkg_info': get_package_info,
+      'pkg_name': lambda pi: get_package_info(pi, key='name'),
+      'pkg_svc': lambda pi: get_package_info(pi, key='service'),
     }

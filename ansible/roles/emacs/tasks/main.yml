@@ -1,6 +1,6 @@
 ---
 - name: Install Emacs
-  apt:
+  package:
     name: emacs
     state: latest
 

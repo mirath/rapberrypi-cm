@@ -25,7 +25,7 @@ packages:
     default:
       name: curl
 
-  ca-certificates:
+  cacertificates:
     default:
       name: ca-certificates
 
@@ -48,6 +48,8 @@ packages:
   pip3:
     default:
       name: python3-pip
+    Archlinux:
+      name: python-pip
 
   sl:
     default:
@@ -61,11 +63,6 @@ packages:
     default:
       name: gcc
 
-  ghc:
+  emacs:
     default:
-      name: ghc
-
-  golang:
-    default:
-      name: golang
-
+      name: emacs

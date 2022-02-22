@@ -1,14 +1,16 @@
 ---
 - hosts: localhost
   vars:
-    user: pi
-    group: pi
-    user_id: 1000
-    base_dir: /home/pi
+    user: raspter
+    group: raspter
+    base_dir: /home/raspter
+    shell: /bin/bash
+    nonroot_pass: "$6$l7eqjla6$.FpIwBEfWQUr4eza0PdHgxXW1dj5rcLzyX0v9dXs9DD9uE7uY8T2ePY.miWFoUyx7WrAZlTSPCU8IWw.t2WK9."
+    root_pass: "$6$Dg00CuyY$AVxHhavnB4dYBmjw5tjZ82prrqTe.lE8bAhnxD8e5bVz7P9FwGqKdh9Vdg17w1/Blz2ycC8hNdPYvM6pgDEdh0"
     docker_compose_version: v2.2.3
     docker_compose_checksum: sha256:0818fe399fa45e0d0c488ffe62a75e1a9a5b75953d3a38c4e6d12c16d25a27dc
-    mouse_polling: 4
   roles:
+    - vars
     - base
     - emacs
     - docker
