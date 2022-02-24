@@ -5,9 +5,7 @@
       - docker
       - docker-compose
 
-- name: Add non-root user to docker group
-  user:
-    name: "{{user}}"
-    append: yes
-    groups:
-      - docker
+- name: Start Docker
+  service:
+    name: "{{packages['docker']|pkg_svc}}"
+    state: started

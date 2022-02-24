@@ -10,6 +10,8 @@
     shell: "{{shell}}"
     home: "{{base_dir}}"
     password: "{{nonroot_pass}}"
+    groups:
+      - wheel
 
 - name: root pass
   user:
@@ -60,6 +62,14 @@
   pip:
     executable: pip3
     requirements: "{{role_path}}/files/requirements.pip"
+
+- name: Create .ssh dir
+  file:
+    path: "{{base_dir}}/.ssh"
+    state: directory
+    owner: "{{user}}"
+    group: "{{group}}"
+    mode: '0770'
 
 - name: Set console size
   ansible.builtin.command: setfont /usr/share/consolefonts/Lat7-Terminus32x16.psf.gz

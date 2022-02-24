@@ -1,4 +1,9 @@
 packages:
+  docker:
+    default:
+      name: docker
+      service: docker
+
   jq:
     default:
       name: jq

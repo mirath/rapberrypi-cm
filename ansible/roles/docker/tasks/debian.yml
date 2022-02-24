@@ -16,6 +16,11 @@
 - name: Install Docker
   ansible.builtin.command: apt-get install docker-ce docker-ce-cli containerd.io
 
+- name: Start Docker
+  service:
+    name: "{{packages['docker']|pkg_svc}}"
+    state: started
+
 - name: Make sure the main user is in the docker group
   user:
     name: "{{ user }}"
