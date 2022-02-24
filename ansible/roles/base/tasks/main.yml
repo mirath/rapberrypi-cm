@@ -33,6 +33,7 @@
       - "{{packages.netcat | pkg_name}}"
       - "{{packages.traceroute | pkg_name}}"
       - "{{packages.nethogs | pkg_name}}"
+      - "{{packages.dnsutils | pkg_name}}"
 
 - name: PPA stuff
   package:

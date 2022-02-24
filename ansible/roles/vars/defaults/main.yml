@@ -30,6 +30,10 @@ packages:
     default:
       name: curl
 
+  dnsutils:
+    default:
+      name: dnsutils
+
   cacertificates:
     default:
       name: ca-certificates
