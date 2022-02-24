@@ -1,44 +1,8 @@
 ---
-- name: Add official Docker GPG key
-  apt_key: 
-    url: https://download.docker.com/linux/ubuntu/gpg
-    state: present
+- name: Docker debian
+  import_tasks: debian.yml
+  when: ansible_distribution == "Debian"
 
-- name: Add official Docker CE repository
-  apt_repository:
-    repo: deb https://download.docker.com/linux/raspbian/ {{ansible_distribution_release}} stable
-    state: present
-    filename: docker
-
-- name: Refresh APT database
-  ansible.builtin.command: apt update
-
-- name: Install Docker
-  ansible.builtin.command: apt-get install docker-ce docker-ce-cli containerd.io
-
-- name: Make sure the main user is in the docker group
-  user:
-    name: "{{ user }}"
-    append: yes
-    state: present
-    groups:
-      - docker
-
-- name: Create docker cli plugins directory
-  file:
-    dest: "{{base_dir}}/.docker/cli-plugins/"
-    state: directory
-    owner: "{{user}}"
-    group: "{{group}}"
-
-- name: Install docker-compose
-  get_url:
-    url: https://github.com/docker/compose/releases/download/{{docker_compose_version}}/docker-compose-linux-armv7
-    dest: "{{base_dir}}/.docker/cli-plugins/docker-compose"
-    checksum: "{{docker_compose_checksum}}"
-
-- name: Set docker-compose to be executable
-  file:
-    state: file
-    path: "{{base_dir}}/.docker/cli-plugins/docker-compose"
-    mode: '775'
+- name: Docker for Arch
+  import_tasks: archlinux.yml
+  when: ansible_distribution == "Archlinux"

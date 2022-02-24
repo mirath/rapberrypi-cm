@@ -1,0 +1,13 @@
+---
+- name: Add official Docker GPG key
+  package:
+    name:
+      - docker
+      - docker-compose
+
+- name: Add non-root user to docker group
+  user:
+    name: "{{user}}"
+    append: yes
+    groups:
+      - docker
