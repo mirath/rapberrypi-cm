@@ -1,5 +1,5 @@
-run:
-	sudo ansible-playbook main.yml --connection=local
+run-local:
+	sudo ansible-playbook localhost.yml --connection=local
 
 facts:
 	sudo ansible localhost -m setup
