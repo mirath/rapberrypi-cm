@@ -75,3 +75,16 @@ packages:
   emacs:
     default:
       name: emacs
+
+  sshsvc:
+    default:
+      name: openssh
+      service: sshd
+
+  sshcli:
+    default:
+      name: openssh
+
+  sshpass:
+    default:
+      name: sshpass

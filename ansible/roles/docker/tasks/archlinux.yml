@@ -7,5 +7,5 @@
 
 - name: Start Docker
   service:
-    name: "{{packages['docker']|pkg_svc}}"
+    name: "{{packages.docker|pkg_svc}}"
     state: started

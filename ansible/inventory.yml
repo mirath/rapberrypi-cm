@@ -1,0 +1,7 @@
+all:
+  hosts:
+    raspter1.home:
+  children:
+    tsdb:
+      hosts:
+        raspter1.home:

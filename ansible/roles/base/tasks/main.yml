@@ -80,3 +80,16 @@
 
 - name: Set keyboard layout
   ansible.builtin.command: localectl set-keymap us
+
+- name: Install SSH
+  package:
+    state: latest
+    name:
+      - "{{packages.sshsvc|pkg_name}}"
+      - "{{packages.sshcli|pkg_name}}"
+      - "{{packages.sshpass|pkg_name}}"
+
+- name: Start SSH
+  service:
+    name: "{{packages.sshsvc|pkg_svc}}"
+    state: started
