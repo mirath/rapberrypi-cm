@@ -51,6 +51,7 @@
       - "{{packages.python3 | pkg_name}}"
       - "{{packages.pip3 | pkg_name}}"
       - "{{packages.gcc | pkg_name}}"
+      - "{{packages.which | pkg_name}}"
 
 - name: Random stuff
   package:

@@ -88,3 +88,7 @@ packages:
   sshpass:
     default:
       name: sshpass
+
+  which:
+    default:
+      name: which
