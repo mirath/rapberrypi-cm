@@ -1,0 +1,14 @@
+[Unit]
+Description=InfluxDB
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=true
+WorkingDirectory=/etc/docker/compose/influxdb
+ExecStart=docker compose up -d --remove-orphans
+ExecStop=docker compose up down
+
+[Install]
+WantedBy=multi-user.target

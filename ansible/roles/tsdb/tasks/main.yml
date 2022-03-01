@@ -1,4 +1,29 @@
 ---
-- name: placeholder
-  command:
-    cmd: echo doing stuff
+- name: create docker compose service directory
+  file:
+    path: /etc/docker/compose/influxdb
+    owner: root
+    group: root
+    mode: '0775'
+    state: directory
+
+- name: setup docker compose file
+  copy:
+    src: docker-compose.yml
+    dest: /etc/docker/compose/influxdb/docker-compose.yml
+    owner: root
+    group: root
+    mode: '0644'
+
+- name: setup service unit
+  copy:
+    src: influxdb.service
+    dest: /etc/systemd/system/influxdb.service
+    owner: root
+    group: root
+    mode: '0644'
+
+- name: start InfluxDB
+  service:
+    name: influxdb
+    state: started
