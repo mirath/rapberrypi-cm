@@ -1,4 +1,6 @@
-﻿$ErrorActionPreference = "Stop"
+param([Parameter(Mandatory=$true)][String]$name)
+
+$ErrorActionPreference = "Stop"
 
 $telegraf_config = @'
 # Telegraf Configuration
@@ -19,7 +21,7 @@ $telegraf_config = @'
 
 # Global tags can be specified here in key="value" format.
 [global_tags]
-  system="german-desktop"
+  system="<name>"
 
 # Configuration for telegraf agent
 [agent]
@@ -196,7 +198,7 @@ $telegraf_config = @'
 [[inputs.system]]
   ## Uncomment to remove deprecated metrics.
   # fielddrop = ["uptime_format"]
-'@
+'@.Replace('<name>', $name)
 
 function Join-Paths {
    param([parameter(Mandatory=$true)]
