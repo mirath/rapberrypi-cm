@@ -245,4 +245,5 @@ set-content $conf_file $telegraf_config
 # .\telegraf --config $conf_file --test
 
 # Install service
+cd $telegraf_path
 .\telegraf --service install --config $conf_file
