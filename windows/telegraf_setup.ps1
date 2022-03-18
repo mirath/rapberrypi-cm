@@ -2,7 +2,30 @@ param([Parameter(Mandatory=$true)][String]$name)
 
 $ErrorActionPreference = "Stop"
 
-$telegraf_config = @'
+function Join-Paths {
+   param([parameter(Mandatory=$true)]
+   [string[]]$PathElements) 
+   if ($PathElements.Length -eq "0")
+   {
+     $CombinedPath = ""
+   }
+   else
+   {
+     $CombinedPath = $PathElements[0]
+     for($i=1; $i -lt $PathElements.Length; $i++)
+     {
+       $CombinedPath = Join-Path $CombinedPath $PathElements[$i]
+     }
+  }
+  return $CombinedPath
+}
+
+# General variable definitions
+$drive_letter          = 'C:\'
+$program_files         = join-paths $drive_letter,'Program Files'
+
+# Telegraf variables
+$telegraf_config       =@'
 # Telegraf Configuration
 #
 # Telegraf is entirely plugin driven. All metrics are gathered from the
@@ -61,7 +84,7 @@ $telegraf_config = @'
   ##       when interval = "250ms", precision will be "1ms"
   ## Precision will NOT be used for service inputs. It is up to each individual
   ## service input to set the timestamp at the appropriate precision.
-  ## Valid time units are "ns", "us" (or "µs"), "ms", "s".
+  ## Valid time units are "ns", "us" (or "Âµs"), "ms", "s".
   precision = ""
 
   ## Log at debug level.
@@ -199,51 +222,217 @@ $telegraf_config = @'
   ## Uncomment to remove deprecated metrics.
   # fielddrop = ["uptime_format"]
 '@.Replace('<name>', $name)
-
-function Join-Paths {
-   param([parameter(Mandatory=$true)]
-   [string[]]$PathElements) 
-   if ($PathElements.Length -eq "0")
-   {
-     $CombinedPath = ""
-   }
-   else
-   {
-     $CombinedPath = $PathElements[0]
-     for($i=1; $i -lt $PathElements.Length; $i++)
-     {
-       $CombinedPath = Join-Path $CombinedPath $PathElements[$i]
-     }
-  }
-  return $CombinedPath
-}
-
-$drive_letter          = 'C:\'
-$program_files         = join-paths $drive_letter,'Program Files'
 $telegraf_path         = join-paths $program_files,'telegraf'
-$conf_path             = join-paths $telegraf_path,'conf\'
-$conf_file             = join-paths $conf_path,'telegraf.conf'
-$zip_download          = join-paths $drive_letter,'\Windows\Temp\telegraf.zip'
+$telegraf_conf_path    = join-paths $telegraf_path,'conf\'
+$telegraf_conf_file    = join-paths $telegraf_conf_path,'telegraf.conf'
+$telegraf_zip_download = join-paths $drive_letter,'\Windows\Temp\telegraf.zip'
 $telegraf_version      = '1.21.4'
 $telegraf_download_url = 'https://dl.influxdata.com/telegraf/releases/telegraf-'+$telegraf_version+'_windows_amd64.zip'
 
-write-host $drive_letter, $program_files, $telegraf_path, $conf_path, $conf_file, $zip_file, $telegraf_download_url
+# HWiNFO variables
+$hwinfo_config       = '[Settings]
+OpenSystemSummary=0
+MinimalizeMainWnd=1
+MinimalizeSensors=1
+SensorsSM=1
+ShowWelcomeAndProgress=0
+Autorun=0
+SensorsOnly=1
+ServerRole=1
+MinimalizeSensorsClose=1'
+$hwinfo_version      = '720'
+$hwinfo_download_url = 'https://www.hwinfo.com/files/hwi_'+$hwinfo_version+'.zip'
+$hwinfo_zip_download = join-paths $drive_letter,'\Windows\Temp\hwinfo.zip'
+$hwinfo_path         = join-paths $program_files,'hwinfo'
+$hwinfo_conf_file    = join-paths $hwinfo_path, 'HWiNFO64.ini'
+$hwinfo_bin          = join-paths $hwinfo_path, 'HWiNFO64.exe'
+$hwinfo_license_path = join-paths $hwinfo_path, 'HWiNFO64_KEY.txt'
+$hwinfo_plugins_path = join-paths $hwinfo_path, 'plugins'
+$hwinfo_license      = 'lAuPWTlEfw44mr2qGEA87DxjmQ31JZrOApRbPtpdb6NVi9f03BBU3OPKUOkoR585a6qSeGQ9eQWhUrXjeMC9Em/kBcRMc2XJxWmZXbcIBJ5pee8u+HK8WRoZorEVDCqzvXz94AmVblHwV20WlG1eOGMESNSEagwLfQpcJBKfFk+5nV7nQrMe5+7gAZdTdSaVq6sl/xkyEJcFvV9IOpvih9pycTNkn+TJj6g7zEBZdPz93vmypeLWK3HWoUayyYnObP8RNauXeRn7BoPJwmBJldA4kwqIOxjgMfGbBFIhzSd/jG4HXhkuBJSNFKsdWyTUs5z/Yh8eJEAHx62A4Y+0rvr5vRQMc9P+3iKxtpmeMYEbXPfUNmObodRWVwa44+u2DZIWiA+/Lve8Z9HMeyWvGeQTJSno1eaRfUOVVwTZnf88NTeadtnxm7EKRzS7yaQZDqKZMKsNW88elRQEU9MTmRbS4vlEI4fZIHmQBIwG82lcbYagdjEqqQLP+Q0hlGjY/NGX2V/gvkT+eGKtJrbgKyiLEW8lKIKxeG+ATGF058pBGBGDdL8b42NLiS+dF66YXX7xMrlDNlIgVuqCI23KCtKbbJuVBUsXP9Dx+frhOGkucKzDFEh/C/KElG0ulHL/XkoeNxNSsC8BAmaHbePlXbexYERbnFyx6QFCQ0L04x0='
 
-# Download telegraf
-Invoke-WebRequest $telegraf_download_url -OutFile $zip_download
-Expand-Archive $zip_download $program_files
-Rename-Item $telegraf_path-$telegraf_version $telegraf_path
 
-# Set conf
-rename-item $telegraf_path"\telegraf.conf" $telegraf_path"\sample.conf"
-mkdir $conf_path
-new-item $conf_file
-set-content $conf_file $telegraf_config
+# Remote Sensor Monitor plugin variables
+$rsm_version      = '2.1.0'
+$rsm_download_url = 'https://www.hwinfo.com/files/RemoteSensorMonitor/Remote.Sensor.Monitor.v.'+$rsm_version+'.zip'
+$rsm_zip_download = join-paths $drive_letter,'\Windows\Temp\rsm.zip'
+$rsm_path         = join-paths $hwinfo_plugins_path, 'rsm'
+$rsm_bin          = join-paths $rsm_path, 'Remote Sensor Monitor.exe'
+$rsm_script_file  = Join-Paths $rsm_path, 'rsm_wait_script.ps1'
+$rsm_script       = 'while ($true) {
+    $task = Get-ScheduledTask "HWiNFO"
+    if ($task.State -eq "Running") {
+        break
+    }
+    Start-Sleep 1
+}
+Start-Sleep 5
+& "<rsm_bin>" --gpuz=0 --aida64=0 --ohm=0
+'.Replace('<rsm_bin>', $rsm_bin)
+
+
+###############################
+##### Installing Telegraf #####
+###############################
+write-host Processing Telegraf
+
+# Download telegraf if the binary is not present
+if (-not (test-path -Path $telegraf_path) ) {
+    write-host Downloading Telegraf from $telegraf_download_url and installing it at $telegraf_path
+    remove-item $telegraf_zip_download -ErrorAction SilentlyContinue
+    Invoke-WebRequest $telegraf_download_url -OutFile $telegraf_zip_download
+    Expand-Archive $telegraf_zip_download $program_files
+    Rename-Item $telegraf_path-$telegraf_version $telegraf_path
+} else {
+    write-host Telegraf found at $telegraf_path
+}
+
+# Create empty conf file, only if the conf file doesn't exists
+if (-not(test-path -Path $telegraf_conf_file)) {
+    write-host Creating conf file at $telegraf_conf_file
+
+    # Save the default conf as a sample
+    if (test-path -Path $telegraf_path"\sample.conf") { rename-item $telegraf_path"\telegraf.conf" $telegraf_path"\sample.conf" }
+
+    # Create a conf directory
+    if (-not(test-path -Path $telegraf_conf_path)) {mkdir $telegraf_conf_path}
+
+    # Create conf file
+     new-item $telegraf_conf_file | Out-Null
+} else {
+    write-host Config file found at $telegraf_conf_file
+}
+
+# Temporarily create a new file in temp with the config content, and get its hash
+remove-item C:\Windows\Temp\telegraf_conf_temp.conf -ErrorAction SilentlyContinue
+new-item C:\Windows\Temp\telegraf_conf_temp.conf | Out-Null
+set-content C:\Windows\Temp\telegraf_conf_temp.conf $telegraf_config -NoNewline
+$hashTemp = get-filehash -Path C:\Windows\Temp\telegraf_conf_temp.conf
+
+# Get the current config hash
+$hashConf = get-filehash -Path $telegraf_conf_file
+
+# Set the conf file contents if they differ from what we expect
+if ($hashTemp.Hash -ne $hashConf.Hash) {
+    write-host Setting Telegraf config file contents
+    set-content $telegraf_conf_file $telegraf_config -NoNewline
+}
+remove-item C:\Windows\Temp\telegraf_conf_temp.conf
 
 # Test conf
-# cd $telegraf_path
-# .\telegraf --config $conf_file --test
+#cd $telegraf_path
+#write-host Testing Telegraf config
+#.\telegraf --config $telegraf_conf_file --test
 
-# Install service
-cd $telegraf_path
-.\telegraf --service install --config $conf_file
+# Install service if it is not installed yet
+$svc = get-service -Name telegraf -ErrorAction SilentlyContinue
+if ($svc -eq $null) {
+    write-host Installing Telegraf service
+    cd $telegraf_path
+    .\telegraf --service install --config $telegraf_conf_file
+    start-service -Name telegraf
+} else {
+    write-host Telegraf service already installed
+}
+
+# Start Telegraf service
+$svc = get-service telegraf
+if ($svc.Status -ne 'Running') {
+    write-host Starting Telegraf servicesc
+    start-service telegraf
+}
+
+
+
+#############################
+##### Installing HWiNFO #####
+#############################
+write-host Processing HWiNFO
+
+# Download HWiNFO if the binary is not present
+if (-not (test-path -Path $hwinfo_bin) ) {
+    write-host Downloading HWiNFO from $hwinfo_download_url and installing it at $hwinfo_path
+    remove-item $hwinfo_zip_download -ErrorAction SilentlyContinue
+    Invoke-WebRequest $hwinfo_download_url -OutFile $hwinfo_zip_download
+    Expand-Archive $hwinfo_zip_download $hwinfo_path
+} else {
+    write-host HWiNFO found at $hwinfo_bin
+}
+
+# Create HWiNFO plugins folder
+if (-not (test-path -Path $hwinfo_plugins_path) ) { mkdir $hwinfo_plugins_path }
+else { write-host HWiNFO plugins path found at $hwinfo_plugins_path }
+
+# Install HWiNFO license
+write-host Installing HWiNFO license
+set-content $hwinfo_license_path $hwinfo_license -NoNewline
+
+# Create empty conf file, only if the conf file doesn't exists
+if (-not(test-path -Path $hwinfo_conf_file)) {
+    write-host Creating conf file at $hwinfo_conf_file
+     # Create conf file
+     new-item $hwinfo_conf_file | Out-Null
+} else {
+    write-host HWiNFO config file found at $hwinfo_conf_file
+}
+
+# Temporarily create a new file in temp with the config content, and get its hash
+remove-item C:\Windows\Temp\hwinfo_conf_temp.conf -ErrorAction SilentlyContinue
+new-item C:\Windows\Temp\hwinfo_conf_temp.conf | Out-Null
+set-content C:\Windows\Temp\hwinfo_conf_temp.conf $hwinfo_config -NoNewline
+$hashTemp = get-filehash -Path C:\Windows\Temp\hwinfo_conf_temp.conf
+
+# Get the current config hash
+$hashConf = get-filehash -Path $hwinfo_conf_file
+
+# Set the conf file contents if they differ from what we expect
+if ($hashTemp.Hash -ne $hashConf.Hash) {
+    write-host Setting HWiNFO config file contents
+    set-content $hwinfo_conf_file $hwinfo_config -NoNewline
+}
+remove-item C:\Windows\Temp\hwinfo_conf_temp.conf
+
+# Setup HWiNFO task
+$task = Get-ScheduledTask -TaskName HWiNFO -ErrorAction SilentlyContinue
+if ($task -eq $null) {
+    write-host Registering HWiNFO task
+    $action = New-ScheduledTaskAction -Execute "`"$hwinfo_bin`""
+    $trigger = New-ScheduledTaskTrigger -AtStartup
+    $settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -RestartCount 3 -ExecutionTimeLimit '00:00:00'
+    Register-ScheduledTask -TaskName HWiNFO -Description "Gather system metrics via HWiNFO" -Action $action -Trigger $trigger -Settings $settings -RunLevel Highest | Out-Null
+} else {
+    write-host HWiNFO task already registered
+}
+
+
+
+#################################################################
+##### Installing HWiNFO Remote Sensor Monitor (RSM) pluging #####
+#################################################################
+write-host Install Remote Sensor Monitor HWiNFO plugin
+
+# Download RSM if the binary is not present
+if (-not (test-path -Path $rsm_bin) ) {
+    write-host Downloading Remote Sensor Monitor from $rsm_download_url and installing it at $rsm_path
+    remove-item $rsm_zip_download -ErrorAction SilentlyContinue
+    Invoke-WebRequest $rsm_download_url -OutFile $rsm_zip_download
+    Expand-Archive $rsm_zip_download $hwinfo_plugins_path
+    Rename-Item $hwinfo_plugins_path'\Remote.Sensor.Monitor.v.'$rsm_version $rsm_path
+} else {
+    write-host Remote Sensor Monitor found at $rsm_bin
+}
+
+# Setup RSM wait script
+write-host Setting up RSM script
+Set-Content $rsm_script_file $rsm_script -NoNewline | Out-Null
+
+# Setup RSM task
+$task = Get-ScheduledTask -TaskName "Resource Sensor Monitor" -ErrorAction SilentlyContinue
+if ($task -eq $null) {
+    write-host Registering RSM task
+    $action = New-ScheduledTaskAction -Execute powershell -Argument "-WindowStyle Hidden -File `"$rsm_script_file`""
+    $trigger = New-ScheduledTaskTrigger -AtStartup
+    $settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -RestartCount 3 -ExecutionTimeLimit '00:00:00'
+    Register-ScheduledTask -TaskName "Resource Sensor Monitor" -Description "HWiNFO plugin that exposes metrics via HTTP" -Action $action -Trigger $trigger -Settings $settings -RunLevel Highest | Out-Null
+} else {
+    write-host RSM task already registered
+}
