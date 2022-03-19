@@ -421,7 +421,7 @@ $task = Get-ScheduledTask -TaskName HWiNFO -ErrorAction SilentlyContinue
 if ($task -eq $null) {
     write-host Registering HWiNFO task
     $action = New-ScheduledTaskAction -Execute "`"$hwinfo_bin`""
-    $trigger = New-ScheduledTaskTrigger -AtStartup
+    $trigger = New-ScheduledTaskTrigger -AtLogOn
     $settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -RestartCount 3 -ExecutionTimeLimit '00:00:00'
     Register-ScheduledTask -TaskName HWiNFO -Description "Gather system metrics via HWiNFO" -Action $action -Trigger $trigger -Settings $settings -RunLevel Highest | Out-Null
 } else {
@@ -455,7 +455,7 @@ $task = Get-ScheduledTask -TaskName "Resource Sensor Monitor" -ErrorAction Silen
 if ($task -eq $null) {
     write-host Registering RSM task
     $action = New-ScheduledTaskAction -Execute powershell -Argument "-WindowStyle Hidden -File `"$rsm_script_file`""
-    $trigger = New-ScheduledTaskTrigger -AtStartup
+    $trigger = New-ScheduledTaskTrigger -AtLogOn
     $settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -RestartCount 3 -ExecutionTimeLimit '00:00:00'
     Register-ScheduledTask -TaskName "Resource Sensor Monitor" -Description "HWiNFO plugin that exposes metrics via HTTP" -Action $action -Trigger $trigger -Settings $settings -RunLevel Highest | Out-Null
 } else {
