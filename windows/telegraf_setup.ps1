@@ -137,7 +137,7 @@ $telegraf_config       =@'
    urls = ["http://influxdb.home:8086"]
 
   ## Token for authentication.
-  token = "8ozKBX0aSOLp-jEOssRIl2nSjLf3U-GWbJQEW98wgyrWB-QMDEW7EPB1vOiasRCevi8xsjWFlklw3k-eeARiPA=="
+  token = "TYhWZmWjSC3skTo4v4GftGg-fFfwreZidhnT-vi1xcnFyB1V-hlgV9jO5QmtNmudV06AWRjjj2_hWF0wAt3EFw=="
 
   ## Organization is the name of the organization you wish to write to; must exist.
   organization = "house"
@@ -221,6 +221,31 @@ $telegraf_config       =@'
 [[inputs.system]]
   ## Uncomment to remove deprecated metrics.
   # fielddrop = ["uptime_format"]
+
+
+# Pulls statistics from nvidia GPUs attached to the host
+[[inputs.nvidia_smi]]
+  
+[[inputs.http]]
+  #URL for ESXi for ARM data in JSON format
+  urls = ["http://localhost:55555/"]
+  method = "GET"
+
+  insecure_skip_verify = true
+
+  #Data from HTTP in JSON format
+  data_format = "json_v2"
+
+  [[inputs.http.json_v2]]
+    measurement_name = "hwinfo_stats"
+
+    [[inputs.http.json_v2.object]]
+      path = "@this"
+      excluded_keys = ["SensorUpdateTime", "SensorApp"]
+      tags = ["SensorClass", "SensorName", "SensorUnit"]
+
+      [inputs.http.json_v2.object.fields]
+        SensorValue = "float"
 '@.Replace('<name>', $name)
 $telegraf_path         = join-paths $program_files,'telegraf'
 $telegraf_conf_path    = join-paths $telegraf_path,'conf\'
