@@ -26,5 +26,5 @@
 - name: start InfluxDB
   service:
     name: influxdb
-    state: reloaded
+    state: restarted
     enabled: yes

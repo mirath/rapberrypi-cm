@@ -26,5 +26,5 @@
 - name: start Grafana
   service:
     name: grafana
-    state: reloaded
+    state: restarted
     enabled: yes
