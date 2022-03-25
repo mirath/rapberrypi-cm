@@ -136,6 +136,12 @@
 #                            INPUT PLUGINS                                    #
 ###############################################################################
 
+# Read from Node exporter
+[[inputs.prometheus]]
+  ## An array of urls to scrape metrics from.
+  urls = ["http://localhost:9100/metrics"]
+  metric_version = 2
+
 # Read metrics about cpu usage
 [[inputs.cpu]]
   ## Whether to report per-cpu stats or not
