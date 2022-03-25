@@ -55,6 +55,14 @@
     name: "{{packages.nodeexporter | pkg_name}}"
     state: latest
 
+- name: Create /etc/conf.d
+  file:
+    path: /etc/conf.d
+    state: directory
+    owner: root
+    group: root
+    mode: '0775'
+
 - name: Set Prometheus node exporter args
   copy:
     src: node_exporter_args
