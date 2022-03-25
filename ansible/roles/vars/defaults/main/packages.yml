@@ -92,3 +92,15 @@ packages:
   which:
     default:
       name: which
+
+  lmsensors:
+    default:
+      name: lm_sensors
+
+  smartmontools:
+    default:
+      name: smartmontools
+
+  nodeexporter:
+    default:
+      name: prometheus-node-exporter

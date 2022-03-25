@@ -1,0 +1,6 @@
+---
+- name: telegraf setup
+  hosts: localhost
+  roles:
+    - vars
+    - telegraf

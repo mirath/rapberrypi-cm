@@ -23,6 +23,8 @@
     state: latest
     name:
       - "{{packages.jq | pkg_name}}"
+      - "{{packages.lmsensors | pkg_name}}"
+      - "{{packages.smartmontools | pkg_name}}"
 
 - name: Install networking stuff
   package:

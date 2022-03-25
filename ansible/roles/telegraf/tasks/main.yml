@@ -1,0 +1,71 @@
+- name: Download Telegraf
+  unarchive:
+    src: "https://dl.influxdata.com/telegraf/releases/telegraf-{{telegraf_version}}_linux_arm64.tar.gz"
+    dest: /tmp/
+    remote_src: yes
+
+- name: Setup Telegraf binary
+  copy:
+    src: /tmp/telegraf-{{telegraf_version}}/usr/bin/telegraf
+    dest: /bin/telegraf
+    owner: root
+    group: root
+    mode: '0774'
+
+- name: Create Telegraf config directory
+  file:
+    path: /etc/telegraf/telegraf.d
+    state: directory
+    owner: "{{user}}"
+    group: "{{group}}"
+    mode: '0775'
+
+- name: Setup Telegraf config
+  template:
+    src: telegraf.conf.j2
+    dest: /etc/telegraf/telegraf.conf
+    owner: root
+    group: root
+    mode: '0644'
+
+- name: Create Telegraf defaults
+  file:
+    path: /etc/default/telegraf
+    state: touch
+    owner: "{{user}}"
+    group: "{{group}}"
+    mode: '0554'
+
+- name: Setup Telegraf service unit file
+  copy:
+    src: telegraf.service
+    dest: /etc/systemd/system/telegraf.service
+    owner: root
+    group: root
+    mode: '0644'
+
+- name: Start Telegraf
+  service:
+    name: telegraf
+    state: reloaded
+    enabled: yes
+
+- name: Install Prometheus node exporter
+  package:
+    name: "{{packages.nodeexporter | pkg_name}}"
+    state: latest
+
+- name: Set Prometheus node exporter args
+  copy:
+    src: node_exporter_args
+    dest: /etc/conf.d/prometheus-node-exporter
+    owner: root
+    group: root
+    mode: '0644'
+
+- name: Start Prometheus node exporter
+  service:
+    name: prometheus-node-exporter
+    state: restarted
+    enabled: yes
+

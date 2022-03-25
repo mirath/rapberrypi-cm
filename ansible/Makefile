@@ -1,8 +1,14 @@
 local:
 	sudo ansible-playbook localhost.yml --connection=local
 
+telegraf:
+	if test -n "$(SYSTEM)"; then sudo ansible-playbook telegraf.yml --connection=local --extra-vars "system_name=$(SYSTEM)"; else echo "ERROR: Must run 'make SYSTEM=<system name>' telegraf"; fi
+
 tsdb:
 	ansible-playbook tsdb.yml -i inventory.yml --ask-pass -K
+
+grafana:
+	ansible-playbook grafana.yml -i inventory.yml --ask-pass -K
 
 facts:
 	sudo ansible localhost -m setup

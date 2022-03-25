@@ -5,3 +5,6 @@ all:
     tsdb:
       hosts:
         raspter1.home:
+    grafana:
+      hosts:
+        raspter1.home:

@@ -1,0 +1,19 @@
+version: "3"
+
+volumes:
+  db:
+
+services:
+  grafana:
+    image: grafana/grafana:latest
+    network_mode: "host"
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: 123
+    user: root
+    volumes:
+      - type: volume
+        source: db
+        target: /var/lib/grafana
+        volume:
+          nocopy: true

@@ -1,0 +1,8 @@
+---
+- name: grafana
+  hosts: grafana
+  remote_user: "{{user}}"
+  become: yes
+  roles:
+   - vars
+   - grafana
