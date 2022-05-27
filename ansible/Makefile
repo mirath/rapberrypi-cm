@@ -10,5 +10,8 @@ tsdb:
 grafana:
 	ansible-playbook grafana.yml -i inventory.yml --ask-pass -K
 
+vault:
+	ansible-playbook vault.yml -i inventory.yml --ask-pass -K
+
 facts:
 	sudo ansible localhost -m setup

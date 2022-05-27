@@ -1,0 +1,8 @@
+---
+- name: vault
+  hosts: vault
+  remote_user: "{{user}}"
+  become: yes
+  roles:
+   - vars
+   - vault

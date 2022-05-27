@@ -1,0 +1,63 @@
+- name: vault group
+  group:
+    name: "vault"
+
+- name: vault user
+  user:
+    name: "vault"
+    group: "vault"
+    shell: "/usr/bin/nologin"
+    groups:
+      - "vault"
+
+- name: Download Vault
+  unarchive:
+    src: "https://releases.hashicorp.com/vault/{{vault_version}}/vault_{{vault_version}}_linux_arm64.zip"
+    dest: /tmp/
+    remote_src: yes
+
+- name: Setup Vault binary
+  copy:
+    src: /tmp/vault
+    dest: /bin/vault
+    owner: vault
+    group: vault
+    mode: '0774'
+
+- name: Create Vault config directory
+  file:
+    path: /etc/vault/
+    state: directory
+    owner: vault
+    group: vault
+    mode: '0775'
+
+- name: Setup Vault config
+  template:
+    src: vault.hcl.j2
+    dest: /etc/vault/vault.hcl
+    owner: vault
+    group: vault
+    mode: '0644'
+
+# - name: Create Vault defaults
+#   file:
+#     path: /etc/default/vault
+#     state: touch
+#     owner: vault
+#     group: vault
+#     mode: '0554'
+
+- name: Setup Vault service unit file
+  copy:
+    src: vault.service
+    dest: /etc/systemd/system/vault.service
+    owner: vault
+    group: vault
+    mode: '0644'
+
+- name: Start Vault
+  service:
+    name: vault
+    state: restarted
+    enabled: yes

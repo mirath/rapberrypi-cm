@@ -104,3 +104,7 @@ packages:
   nodeexporter:
     default:
       name: prometheus-node-exporter
+
+  unzip:
+    default:
+      name: unzip

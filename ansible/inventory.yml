@@ -8,3 +8,6 @@ all:
     grafana:
       hosts:
         raspter1.home:
+    vault:
+      hosts:
+        raspter1.home:

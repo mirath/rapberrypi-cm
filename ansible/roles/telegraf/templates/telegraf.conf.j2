@@ -136,9 +136,13 @@
 #                            INPUT PLUGINS                                    #
 ###############################################################################
 
+# Read Influx internal metrics
+[[inputs.prometheus]]
+  urls = ["http://influxdb.home:8086/metrics"]
+  metric_version = 2
+
 # Read from Node exporter
 [[inputs.prometheus]]
-  ## An array of urls to scrape metrics from.
   urls = ["http://localhost:9100/metrics"]
   metric_version = 2
 
