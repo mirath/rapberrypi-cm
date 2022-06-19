@@ -5,7 +5,7 @@ vault-local:
 	sudo -E ansible-playbook vault.yml --connection=local
 
 vars:
-	sudo -E ansible-playbook vars.yml --connection=local
+	sudo -E ansible-playbook vars.yml --connection=local | sed 's/\\n/\n/g; s/\\"/"/g'
 
 telegraf:
 	if test -n "$(SYSTEM)"; then sudo -E ansible-playbook telegraf.yml --connection=local --extra-vars "system_name=$(SYSTEM)"; else echo "ERROR: Must run 'make SYSTEM=<system name>' telegraf"; fi
