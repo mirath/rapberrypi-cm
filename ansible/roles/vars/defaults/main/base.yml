@@ -3,7 +3,11 @@ user: raspter
 group: raspter
 base_dir: /home/raspter
 shell: /bin/bash
-nonroot_pass: "$6$Gy7pXJo8vjreswkq$IgSLxWeFANfkw6wv08/ZWOW4.cjMIAEWSPAl2Wcakd.Fu1n2rggbpi3HYK5Lw9.7PWw1f0LxoQfJwK/7hAdCA0"
-root_pass: "$6$t/y2H6t63Kw5NysC$SlwTArCUkVHsL2MOL6SdRZRiKkRuR.IeUUJJVP2uV8c7dD5IWky7Z7Ubo8WDS4pNqkyR.bOxmjIgCtUBZFfZq0"
 docker_compose_version: v2.2.3
 docker_compose_checksum: sha256:0818fe399fa45e0d0c488ffe62a75e1a9a5b75953d3a38c4e6d12c16d25a27dc
+
+# Vault backed vars
+ansible_hashi_vault_url: "http://vault.home:8200"
+ansible_hashi_vault_auth_method: "approle"
+nonroot_pass: "{{ lookup('hashi_vault', 'secret/data/raspter/node:nonroot-pass') | password_hash('sha512')}}"
+root_pass: "{{ lookup('hashi_vault', 'secret/data/raspter/node:root-pass') | password_hash('sha512')}}"
