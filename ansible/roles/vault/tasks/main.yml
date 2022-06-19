@@ -40,6 +40,14 @@
     group: vault
     mode: '0644'
 
+- name: Setup Vault env
+  template:
+    src: vault.env
+    dest: /etc/vault/env
+    owner: vault
+    group: vault
+    mode: '0400'
+
 - name: Setup Vault service unit file
   copy:
     src: vault.service

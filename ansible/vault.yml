@@ -1,8 +1,13 @@
 ---
 - name: Vault
-  hosts: vault
-  remote_user: "{{user}}"
-  become: yes
+  hosts: localhost
+  vars_prompt:
+    - name: vault_dynamodb_key_id
+      prompt: AWS_ACCESS_KEY_ID
+      private: false
+    - name: vault_dynamodb_key_secret
+      prompt: AWS_SECRET_ACCESS_KEY
+      private: true
   roles:
    - vars
    - vault
