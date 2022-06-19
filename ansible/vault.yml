@@ -1,5 +1,5 @@
 ---
-- name: vault
+- name: Vault
   hosts: vault
   remote_user: "{{user}}"
   become: yes

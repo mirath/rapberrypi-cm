@@ -1,13 +1,13 @@
 all:
   hosts:
-    raspter1.home:
+    raspter02.home:
   children:
     tsdb:
       hosts:
-        raspter1.home:
+        raspter02.home:
     grafana:
       hosts:
-        raspter1.home:
+        raspter02.home:
     vault:
       hosts:
-        raspter1.home:
+        raspter02.home:

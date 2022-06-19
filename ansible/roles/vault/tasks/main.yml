@@ -33,20 +33,12 @@
     mode: '0775'
 
 - name: Setup Vault config
-  template:
-    src: vault.hcl.j2
-    dest: /etc/vault/vault.hcl
+  copy:
+    src: config.hcl
+    dest: /etc/vault/config.hcl
     owner: vault
     group: vault
     mode: '0644'
-
-# - name: Create Vault defaults
-#   file:
-#     path: /etc/default/vault
-#     state: touch
-#     owner: vault
-#     group: vault
-#     mode: '0554'
 
 - name: Setup Vault service unit file
   copy:
