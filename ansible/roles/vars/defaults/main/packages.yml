@@ -108,3 +108,7 @@ packages:
   unzip:
     default:
       name: unzip
+
+  logrotate:
+    default:
+      name: logrotate

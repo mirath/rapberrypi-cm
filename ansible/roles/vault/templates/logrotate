@@ -1,0 +1,9 @@
+{{audit_log_path}} {
+     missingok
+     notifempty
+     copytruncate
+     size 10M
+     create 644 vault vault
+     rotate 10
+     compress
+}

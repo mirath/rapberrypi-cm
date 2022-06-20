@@ -56,6 +56,23 @@
     group: vault
     mode: '0644'
 
+- name: Setup Vault audit file if it doesn't exist
+  copy:
+    content: ""
+    dest: "{{audit_log_path}}"
+    force: no
+    owner: vault
+    group: vault
+    mode: 0644
+
+- name: Setup log rotation for Vault audit log
+  template:
+    src: logrotate
+    dest: /etc/logrotate.d/vault_audit
+    owner: root
+    group: root
+    mode: 0644
+
 - name: Start Vault
   service:
     name: vault

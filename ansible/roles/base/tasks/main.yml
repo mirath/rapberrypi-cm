@@ -63,6 +63,7 @@
   package:
     state: latest
     name:
+      - "{{packages.logrotate | pkg_name}}"
       - "{{packages.htop | pkg_name}}"
       - "{{packages.git | pkg_name}}"
       - "{{packages.python3 | pkg_name}}"
