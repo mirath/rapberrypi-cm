@@ -3,6 +3,9 @@
   hosts: grafana
   remote_user: "{{user}}"
   become: yes
+  vars:
+    - grafana_admin_user: "{{ lookup('hashi_vault', 'secret/data/grafana:admin_user') }}"
+    - grafana_admin_pass: "{{ lookup('hashi_vault', 'secret/data/grafana:admin_pass') }}"
   roles:
    - vars
    - grafana

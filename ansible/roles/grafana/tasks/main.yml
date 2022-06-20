@@ -8,7 +8,7 @@
     state: directory
 
 - name: setup docker compose file
-  copy:
+  template:
     src: docker-compose.yml
     dest: /etc/docker/compose/grafana/docker-compose.yml
     owner: root

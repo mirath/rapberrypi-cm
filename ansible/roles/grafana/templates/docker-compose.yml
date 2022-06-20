@@ -8,8 +8,8 @@ services:
     image: grafana/grafana:latest
     network_mode: "host"
     environment:
-      GF_SECURITY_ADMIN_USER: admin
-      GF_SECURITY_ADMIN_PASSWORD: 123
+      GF_SECURITY_ADMIN_USER: {{grafana_admin_user}}
+      GF_SECURITY_ADMIN_PASSWORD: {{grafana_admin_pass}}
     user: root
     volumes:
       - type: volume
