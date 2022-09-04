@@ -1,0 +1,38 @@
+---
+- name: create docker compose service directory
+  file:
+    path: /etc/docker/compose/elasticsearch
+    owner: root
+    group: root
+    mode: '0775'
+    state: directory
+
+- name: setup docker compose file
+  template:
+    src: docker-compose.yml
+    dest: /etc/docker/compose/elasticsearch/docker-compose.yml
+    owner: root
+    group: root
+    mode: '0644'
+
+- name: setup Elasticsearch config
+  template:
+    src: elasticsearch.yml
+    dest: /etc/docker/compose/elasticsearch/elasticsearch.yml
+    owner: root
+    group: root
+    mode: '0644'
+
+- name: setup service unit
+  copy:
+    src: elasticsearch.service
+    dest: /etc/systemd/system/elasticsearch.service
+    owner: root
+    group: root
+    mode: '0644'
+
+- name: start Elasticsearch
+  service:
+    name: elasticsearch
+    state: restarted
+    enabled: yes

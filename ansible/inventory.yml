@@ -11,3 +11,6 @@ all:
     vault:
       hosts:
         raspter02.home:
+    consul:
+      hosts:
+        raspter02.home:

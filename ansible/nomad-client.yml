@@ -1,0 +1,11 @@
+---
+- name: Nomad client
+  hosts: nomad-client
+  remote_user: "{{user}}"
+  become: yes
+  roles:
+   - vars
+   - nomad
+  vars:
+    is_nomad_server: false
+

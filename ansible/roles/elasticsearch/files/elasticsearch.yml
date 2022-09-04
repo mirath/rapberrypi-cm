@@ -1,0 +1,16 @@
+discovery.type: single-node
+
+cluster.name: loltracker
+
+xpack.security.enabled: false
+xpack.security.authc.anonymous.username: loltracker
+xpack.security.authc.anonymous.roles: admin
+xpack.security.authc.anonymous.authz_exception: false
+xpack.security.autoconfiguration.enabled: false
+xpack.security.enrollment.enabled: false
+xpack.security.http.ssl.enabled: false
+xpack.security.transport.ssl.enabled: false
+
+http.cors.enabled: true
+http.cors.allow-origin: "*"
+http.cors.allow-methods: GET,POST

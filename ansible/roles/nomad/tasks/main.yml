@@ -1,0 +1,51 @@
+- name: Download Nomad
+  unarchive:
+    src: "https://releases.hashicorp.com/nomad/{{nomad_version}}/nomad_{{nomad_version}}_linux_arm64.zip"
+    dest: /tmp/
+    remote_src: yes
+
+- name: Setup Nomad binary
+  copy:
+    src: /tmp/nomad
+    dest: /bin/nomad
+    owner: root
+    group: root
+    mode: '0774'
+
+- name: Create Nomad config directory
+  file:
+    path: /etc/nomad/nomad.d
+    state: directory
+    owner: root
+    group: root
+    mode: '0775'
+
+- name: Setup Nomad config
+  template:
+    src: nomad.conf.j2
+    dest: /etc/nomad/nomad.d/nomad.conf
+    owner: root
+    group: root
+    mode: '0644'
+
+- name: Create Nomad defaults
+  file:
+    path: /etc/default/nomad
+    state: touch
+    owner: root
+    group: root
+    mode: '0554'
+
+- name: Setup Nomad service unit file
+  copy:
+    src: nomad.service
+    dest: /etc/systemd/system/nomad.service
+    owner: root
+    group: root
+    mode: '0644'
+
+- name: Start Nomad
+  service:
+    name: nomad
+    state: restarted
+    enabled: yes

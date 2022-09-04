@@ -1,0 +1,51 @@
+- name: Download Consul
+  unarchive:
+    src: "https://releases.hashicorp.com/consul/{{consul_version}}/consul_{{consul_version}}_linux_arm64.zip"
+    dest: /tmp/
+    remote_src: yes
+
+- name: Setup Consul binary
+  copy:
+    src: /tmp/consul
+    dest: /bin/consul
+    owner: consul
+    group: consul
+    mode: '0774'
+
+- name: Create Consul config directory
+  file:
+    path: /etc/consul/consul.d
+    state: directory
+    owner: consul
+    group: consul
+    mode: '0775'
+
+- name: Setup Consul config
+  template:
+    src: consul.conf.j2
+    dest: /etc/consul/consul.d/consul.conf
+    owner: consul
+    group: consul
+    mode: '0644'
+
+- name: Create Consul defaults
+  file:
+    path: /etc/default/consul
+    state: touch
+    owner: consul
+    group: consul
+    mode: '0554'
+
+- name: Setup Consul service unit file
+  copy:
+    src: consul.service
+    dest: /etc/systemd/system/consul.service
+    owner: consul
+    group: consul
+    mode: '0644'
+
+- name: Start Consul
+  service:
+    name: consul
+    state: restarted
+    enabled: yes

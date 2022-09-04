@@ -1,0 +1,14 @@
+[Unit]
+Description=Elasticsearch
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=true
+WorkingDirectory=/etc/docker/compose/elasticsearch
+ExecStart=docker compose up --remove-orphans
+ExecStop=docker compose up down
+
+[Install]
+WantedBy=multi-user.target

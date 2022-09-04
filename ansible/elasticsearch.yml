@@ -1,0 +1,8 @@
+---
+- name: elasticsearch
+  hosts: elasticsearch
+  remote_user: "{{user}}"
+  become: yes
+  roles:
+   - vars
+   - elasticsearch

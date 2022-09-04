@@ -1,0 +1,32 @@
+data_dir   = "/var/lib/nomad"
+
+bind_addr  = "0.0.0.0" # the default
+
+name       = "{{ansible_host}}"
+datacenter = "home"
+
+server {
+    enabled          = {{ is_nomad_server }}
+    bootstrap_expect = 1
+}
+
+client {
+    enabled = true
+}
+
+plugin "raw_exec" {
+    config {
+        enabled = true
+    }
+}
+
+consul {
+    address = "consul.home:8500"
+}
+
+enable_debug = false
+log_level    = "INFO"
+log_json     = true
+
+log_rotate_bytes     = 524288000 # 500MiB
+log_rotate_max_files = 2
