@@ -6,7 +6,7 @@ name       = "{{ansible_host}}"
 datacenter = "home"
 
 server {
-    enabled          = {{ is_nomad_server }}
+    enabled          = {{ "true" if is_nomad_server else "false"}}
     bootstrap_expect = 1
 }
 

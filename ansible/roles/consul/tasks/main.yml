@@ -26,7 +26,7 @@
 
 - name: Create Consul config directory
   file:
-    path: /etc/consul/consul.d
+    path: /etc/consul/conf.d
     state: directory
     owner: consul
     group: consul
@@ -43,7 +43,7 @@
 - name: Setup Consul config
   template:
     src: consul.hcl.j2
-    dest: /etc/consul/consul.d/consul.hcl
+    dest: /etc/consul/conf.d/consul.hcl
     owner: consul
     group: consul
     mode: '0644'

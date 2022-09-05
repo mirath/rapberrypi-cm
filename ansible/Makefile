@@ -19,5 +19,11 @@ grafana:
 vault:
 	ansible-playbook vault.yml -i inventory.yml --ask-pass -K
 
+nomad-server:
+	ansible-playbook nomad-server.yml -i inventory.yml --ask-pass -K
+
+consul:
+	ansible-playbook consul.yml -i inventory.yml --ask-pass -K
+
 facts:
 	sudo ansible localhost -m setup

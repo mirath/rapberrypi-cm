@@ -3,6 +3,12 @@ data_dir   = "/var/lib/consul"
 log_level  = "INFO"
 
 bind_addr  = "{{ansible_eth0.ipv4.address}}"
+addresses {
+    http = "0.0.0.0"
+}
+ui_config {
+    enabled = true
+}
 
 datacenter = "home"
 node_name  = "{{ansible_host}}"
@@ -13,3 +19,8 @@ bootstrap_expect = 1
 telemetry {
   statsite_address = "127.0.0.1:2180"
 }
+
+log_json  = true
+log_level = "info"
+log_rotate_bytes     = 524288000 # 500MiB
+log_rotate_max_files = 2

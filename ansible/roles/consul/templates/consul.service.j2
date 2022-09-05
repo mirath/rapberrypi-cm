@@ -3,12 +3,12 @@ Description="Consul"
 Documentation=https://www.consul.io/
 Requires=network-online.target
 After=network-online.target
-ConditionFileNotEmpty=/etc/consul/consul.d/consul.hcl
+ConditionFileNotEmpty=/etc/consul/conf.d/consul.hcl
 
 [Service]
 User=consul
 Group=consul
-ExecStart=/usr/bin/consul agent -config-dir=/etc/consul/consul.d
+ExecStart=/usr/bin/consul agent -config-dir=/etc/consul/conf.d
 ExecReload=/bin/kill --signal HUP $MAINPID
 KillMode=process
 KillSignal=SIGTERM
