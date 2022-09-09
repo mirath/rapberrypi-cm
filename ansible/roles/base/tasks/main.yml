@@ -89,7 +89,35 @@
     state: directory
     owner: "{{user}}"
     group: "{{group}}"
-    mode: '0770'
+    mode: '0700' # Needs to be 700 for SSH to allow passwordless logins
+
+- name: Set SSH private key
+  copy:
+    dest: "{{base_dir}}/.ssh/id_rsa"
+    content: "{{ssh_key_private}}"
+    owner: "{{user}}"
+    group: "{{group}}"
+    mode: '0400'
+
+- name: Set SSH public key
+  copy:
+    dest: "{{base_dir}}/.ssh/id_rsa.pub"
+    content: "{{ssh_key_public}}"
+    owner: "{{user}}"
+    group: "{{group}}"
+    mode: '0744'
+
+- name: Set SSH authorized key in the non-root user for German
+  authorized_key:
+    state: present
+    user: "{{user}}"
+    key: "{{ssh_german_pubkey}}"
+
+- name: Set SSH authorized key in the non-root user for other Raspter nodes
+  authorized_key:
+    state: present
+    user: "{{user}}"
+    key: "{{ssh_key_public}}"
 
 - name: Set console size
   ansible.builtin.command: setfont /usr/share/consolefonts/Lat7-Terminus32x16.psf.gz
