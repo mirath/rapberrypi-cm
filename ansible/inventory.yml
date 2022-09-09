@@ -17,3 +17,6 @@ all:
     nomad-server:
       hosts:
         raspter02.home:
+    service-data-volume:
+      hosts:
+        raspter02.home:

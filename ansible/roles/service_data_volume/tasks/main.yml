@@ -1,0 +1,40 @@
+- name: Get device name
+  set_fact:
+    device_name: "{{ssd_serial|get_disk_by_serial}}"
+
+- name: Set SSD facts
+  set_fact:
+    partition_name:      "{{device_name}}1"
+    device_path:    "/dev/{{device_name}}"
+    partition_path: "/dev/{{device_name}}1"
+
+- name: Partition the disk
+  parted:
+    state: present
+    number: 1
+    label: gpt
+    name: service_data
+    device: "{{device_path}}"
+
+- name: Format the disk
+  filesystem:
+    state: present
+    fstype: ext4
+    device: "{{partition_path}}"
+
+- name: Create mount directory
+  file:
+    path: "{{mount_directory}}"
+    state: directory
+    owner: consul
+    group: consul
+    mode: '0775'
+
+- name: Mount the disk
+  mount:
+    state: mounted
+    path: "{{mount_directory}}"
+    src: "UUID={{ansible_devices[device_name].partitions[partition_name].uuid}}"
+    fstype: ext4
+    boot: yes
+

@@ -1,0 +1,6 @@
+---
+- name: configure the service data volume
+  hosts: service-data-volume
+  roles:
+    - vars
+    - service_data_volume
