@@ -1,3 +1,8 @@
+- name: Install NFS
+  package:
+    state: latest
+    name: "{{packages.nfsserver | pkg_name}}"
+
 - name: Get device name
   set_fact:
     device_name: "{{ssd_serial|get_disk_by_serial}}"
@@ -38,3 +43,39 @@
     fstype: ext4
     boot: yes
 
+- name: Create NFS directories
+  loop: "{{dirs}}"
+  file:
+    path: "{{mount_directory}}/{{item}}"
+    state: directory
+    owner: 1000
+    group: 1000
+    mode: '0775'
+
+- name: Create exports directory
+  file:
+    path: "/etc/exports.d/"
+    state: directory
+    owner: root
+    group: root
+    mode: '0775'
+
+- name: Create export files
+  loop: "{{dirs}}"
+  template:
+    src: "service.exports.j2"
+    dest: "/etc/exports.d/{{item}}.exports"
+    owner: root
+    group: root
+    mode: '0775'
+  register: exports
+
+- name: Update exports
+  command: exportfs -arv
+  when: exports.changed
+
+- name: Start the NFS server
+  service:
+    name: "{{packages.nfsserver|pkg_svc}}"
+    state: started
+    enabled: true

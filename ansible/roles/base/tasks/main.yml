@@ -40,6 +40,7 @@
       - "{{packages.lmsensors | pkg_name}}"
       - "{{packages.smartmontools | pkg_name}}"
       - "{{packages.unzip | pkg_name}}"
+      - "{{packages.nfsclient | pkg_name}}"
 
 - name: Install networking stuff
   package:

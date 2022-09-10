@@ -112,3 +112,12 @@ packages:
   logrotate:
     default:
       name: logrotate
+
+  nfsserver:
+    Archlinux:
+      name: nfs-utils
+      service: nfs-server
+
+  nfsclient:
+    Archlinux:
+      name: nfs-utils

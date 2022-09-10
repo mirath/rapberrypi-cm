@@ -1,2 +1,6 @@
 ssd_serial: "50026B7784CE760B"
 mount_directory: "/opt/service_data"
+dirs:
+  - grafana
+  - influxdb
+  - elasticsearch
