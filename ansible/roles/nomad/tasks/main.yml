@@ -20,6 +20,20 @@
     group: root
     mode: '0775'
 
+- name: Mount NFS partition for data
+  mount:
+    state: mounted
+    path: "{{nfs_partition}}"
+    src: service-data-volume.home:/opt/service_data/nomad
+    fstype: nfs4
+    boot: yes
+
+- name: Create Nomad data directory
+  file:
+    path: "{{nfs_partition}}/{{ansible_hostname}}"
+    state: directory
+    mode: '0775'
+
 - name: Setup Nomad config
   template:
     src: nomad.hcl.j2

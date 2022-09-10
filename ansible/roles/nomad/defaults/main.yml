@@ -1,1 +1,2 @@
-nomad_version:   1.3.5
+nomad_version: 1.3.5
+nfs_partition: /opt/nomad
