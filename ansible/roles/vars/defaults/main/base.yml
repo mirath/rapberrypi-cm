@@ -6,6 +6,7 @@ shell: /bin/bash
 docker_compose_version: v2.2.3
 docker_compose_checksum: sha256:0818fe399fa45e0d0c488ffe62a75e1a9a5b75953d3a38c4e6d12c16d25a27dc
 ssh_german_pubkey: "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC7YL2c05cHnmqxd47TCTo0x6HSrEVdbJhsRvFCwue/fSWDbInqIcvfbJkHBfPXyo+uF53vsLRp7uBaHFbX0zRLwfFNSjuEfEBNGxmWfuJ/p1ro3smVBZKiaZFReSOuakRcA3KvxyBm3PECPdmGQzMPhFTnAX+c+QhJ/7ds8yYqYQ0TjK9MngUHMNNZQnAJjXMGjnNJfl9Ma2JAo8c2XwLf727VbKI4it0NPCwWMfgo7qGP4AS2P0QLSKrbVE5QFJ6ZsCSmC+7Ycq0U5CLKw7V9Ns7FQmrWewOhHD2y3lps4r8PH9URJJ7PkTVibPlTf0gjlhkzNz1pS/tbh/ODdiWd german personal computer"
+service_data_volume_root: /opt/service_data
 
 # Vault backed vars
 ansible_hashi_vault_url: "http://vault.home:8200"

@@ -32,12 +32,18 @@
     group: consul
     mode: '0775'
 
+- name: Mount NFS partition for data
+  mount:
+    state: mounted
+    path: "{{nfs_partition}}"
+    src: "service-data-volume.home:{{sevice_data_volume_root}}/consul"
+    fstype: nfs4
+    boot: yes
+
 - name: Create Consul data directory
   file:
-    path: /var/lib/consul
+    path: "{{nfs_partition}}/{{ansible_hostname}}"
     state: directory
-    owner: consul
-    group: consul
     mode: '0775'
 
 - name: Setup Consul config

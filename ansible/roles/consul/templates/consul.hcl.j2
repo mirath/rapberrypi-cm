@@ -1,5 +1,5 @@
 datacenter = "east-aws"
-data_dir   = "/var/lib/consul"
+pdata_dir   = "{{nfs_partition}}/{{ansible_host}}"
 log_level  = "INFO"
 
 bind_addr  = "{{ansible_eth0.ipv4.address}}"

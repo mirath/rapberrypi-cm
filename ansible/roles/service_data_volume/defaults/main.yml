@@ -1,7 +1,7 @@
 ssd_serial: "50026B7784CE760B"
 nfs_anon_usergroup: servicedatavolume
 nfs_anon_id: 1234
-mount_directory: "/opt/service_data"
+mount_directory: "{{service_data_volume_root}}"
 dirs:
   - grafana
   - influxdb

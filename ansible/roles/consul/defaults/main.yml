@@ -1,1 +1,2 @@
 consul_version: 1.13.1
+nfs_partition: /opt/consul
