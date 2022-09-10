@@ -20,10 +20,13 @@ vault:
 	ansible-playbook vault.yml -i inventory.yml
 
 nomad-server:
-	ansible-playbook nomad-server.yml -i inventory.yml
+	ansible-playbook nomad-server.yml -i inventory.yml -bK
 
 consul:
-	ansible-playbook consul.yml -i inventory.yml
+	ansible-playbook consul.yml -i inventory.yml -bK
+
+service-data-volume:
+	ansible-playbook service_data_volume.yml -i inventory.yml -bK
 
 facts:
 	sudo ansible localhost -m setup

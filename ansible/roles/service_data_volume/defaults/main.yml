@@ -4,3 +4,6 @@ dirs:
   - grafana
   - influxdb
   - elasticsearch
+  - consul
+  - nomad
+  - terraform
