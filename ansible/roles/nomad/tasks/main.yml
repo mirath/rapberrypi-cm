@@ -24,7 +24,7 @@
   mount:
     state: mounted
     path: "{{nfs_partition}}"
-    src: "service-data-volume.home:{{sevice_data_volume_root}}/nomad"
+    src: "service-data-volume.home:{{service_data_volume_root}}/nomad"
     fstype: nfs4
     boot: yes
 
