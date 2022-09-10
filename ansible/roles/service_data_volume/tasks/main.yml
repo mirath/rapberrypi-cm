@@ -3,6 +3,21 @@
     state: latest
     name: "{{packages.nfsserver | pkg_name}}"
 
+- name: Add the NFS service gorup
+  group:
+    state: present
+    name: "{{nfs_anon_usergroup}}"
+    gid: "{{nfs_anon_id}}"
+
+- name: Add the NFS service user
+  user:
+    state: present
+    name: "{{nfs_anon_usergroup}}"
+    comment: User used by services using the data volume
+    uid: "{{nfs_anon_id}}"
+    group: "{{nfs_anon_usergroup}}"
+    shell: /usr/bin/nologin
+
 - name: Get device name
   set_fact:
     device_name: "{{ssd_serial|get_disk_by_serial}}"
@@ -31,8 +46,8 @@
   file:
     path: "{{mount_directory}}"
     state: directory
-    owner: consul
-    group: consul
+    owner: root
+    group: root
     mode: '0775'
 
 - name: Mount the disk
@@ -48,8 +63,8 @@
   file:
     path: "{{mount_directory}}/{{item}}"
     state: directory
-    owner: 1000
-    group: 1000
+    owner: "{{nfs_anon_usergroup}}"
+    group: "{{nfs_anon_usergroup}}"
     mode: '0775'
 
 - name: Create exports directory
