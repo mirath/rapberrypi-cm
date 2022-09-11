@@ -24,6 +24,12 @@ consul {
     address = "consul.home:8500"
 }
 
+plugin "docker" {
+  config {
+    allow_privileged = true
+  }
+}
+
 vault {
     enabled               = true
     address               = "http://vault.home:8200"
