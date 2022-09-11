@@ -32,6 +32,8 @@
   file:
     path: "{{nfs_partition}}/{{ansible_hostname}}"
     state: directory
+    owner: root
+    group: root
     mode: '0775'
 
 - name: Setup Nomad config
