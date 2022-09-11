@@ -24,6 +24,15 @@ consul {
     address = "consul.home:8500"
 }
 
+vault {
+    enabled               = true
+    address               = "http://vault.home:8200"
+    create_from_role      = "nomad-server"
+    allow_unauthenticated = true
+    token                 = "{{ lookup('hashi_vault', 'secret/data/nomad:vault-token')}}"
+    task_token_ttl        = "72h"
+}
+
 enable_debug = false
 log_level    = "INFO"
 log_json     = true
