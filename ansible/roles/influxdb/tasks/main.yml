@@ -14,6 +14,7 @@
 - name: Create InfluxDB directories
   loop:
     - { user: "root", group: "root", mode: "0775", path: "/etc/influxdb" }
+    - { user: "root", group: "root", mode: "0775", path: "/usr/lib/influxdb" }
     - { user: "root", group: "root", mode: "0775", path: "/usr/lib/influxdb/scripts" }
     - { user: "{{influxdb_user}}", group: "{{influxdb_group}}", mode: "0775", path: "{{influxdb_data_directory}}" }
     - { user: "{{influxdb_user}}", group: "{{influxdb_group}}", mode: "0775", path: "/var/lib/influxdb" }
@@ -40,8 +41,8 @@
 
 - name: Setup InfluxDB config
   template:
-    src: influxdb.toml.j2
-    dest: /etc/influxdb/influxdb.toml
+    src: config.toml.j2
+    dest: /etc/influxdb/config.toml
     owner: root
     group: root
     mode: '0664'
@@ -58,9 +59,9 @@
   copy:
     src: influxd-systemd-start.sh
     dest: /usr/lib/influxdb/scripts/influxd-systemd-start.sh
-    owner: "{{influxdb_user}}"
-    group: "{{influxdb_group}}"
-    mode: '0774'
+    owner: root
+    group: root
+    mode: '0775'
 
 - name: Setup InfluxDB service unit file
   template:
