@@ -10,9 +10,6 @@ vars:
 telegraf:
 	ANSIBLE_NOCOWS=1 if test -n "$(SYSTEM)"; then sudo -E ansible-playbook telegraf.yml --connection=local --extra-vars "system_name=$(SYSTEM)"; else echo "ERROR: Must run 'make SYSTEM=<system name>' telegraf"; fi
 
-tsdb:
-	ANSIBLE_NOCOWS=1 ansible-playbook tsdb.yml -i inventory.yml
-
 influxdb:
 	ANSIBLE_NOCOWS=1 ansible-playbook influxdb.yml -i inventory.yml -bK
 

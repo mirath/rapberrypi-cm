@@ -2,9 +2,7 @@ all:
   hosts:
     raspter02.home:
   children:
-    tsdb:
-      hosts:
-        raspter02.home:
+
     influxdb:
       hosts:
         raspter02.home:

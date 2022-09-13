@@ -1,8 +1,0 @@
----
-- name: TSDB
-  hosts: tsdb
-  remote_user: "{{user}}"
-  become: yes
-  roles:
-   - vars
-   - tsdb
