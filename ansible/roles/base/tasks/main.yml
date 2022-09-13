@@ -1,36 +1,16 @@
 ---
-- name: non-root group
-  group:
-    name: "{{group}}"
+- name: Install packages required by Ansible
+  package: 
+    state: latest
+    name:
+      - "{{packages.python3 | pkg_name}}"
+      - "{{packages.pip3 | pkg_name}}"
+      - "{{packages.pythonsetuptools | pkg_name}}"
 
-- name: non-root user
-  user:
-    name: "{{user}}"
-    group: "{{group}}"
-    shell: "{{shell}}"
-    home: "{{base_dir}}"
-    password: "{{nonroot_pass}}"
-    groups:
-      - wheel
-
-- name: root pass
-  user:
-    name: root
-    password: "{{root_pass}}"
-
-# Fix for Manjaro
-- name: fix systemd network wait service
-  lineinfile:
-    state: present
-    path: /usr/lib/systemd/system/systemd-networkd-wait-online.service
-    regexp: '^ExecStart='
-    line: 'ExecStart=/usr/lib/systemd/systemd-networkd-wait-online -i eth0'
-  when: ansible_lsb.id == "Manjaro-ARM"
-  register: systemdnetwaitfix
-
-- name: reload systemd daemon
-  command: systemctl daemon-reload
-  when: systemdnetwaitfix.changed
+- name: Install basic python libraries
+  pip:
+    executable: pip3
+    requirements: "{{role_path}}/files/requirements.pip"
 
 - name: Install basic stuff
   package:
@@ -67,8 +47,6 @@
       - "{{packages.logrotate | pkg_name}}"
       - "{{packages.htop | pkg_name}}"
       - "{{packages.git | pkg_name}}"
-      - "{{packages.python3 | pkg_name}}"
-      - "{{packages.pip3 | pkg_name}}"
       - "{{packages.gcc | pkg_name}}"
       - "{{packages.which | pkg_name}}"
 
@@ -79,10 +57,38 @@
       - "{{packages.sl | pkg_name}}"
       - "{{packages.cowsay | pkg_name}}"
 
-- name: Install basic python libraries
-  pip:
-    executable: pip3
-    requirements: "{{role_path}}/files/requirements.pip"
+- name: non-root group
+  group:
+    name: "{{group}}"
+
+- name: non-root user
+  user:
+    name: "{{user}}"
+    group: "{{group}}"
+    shell: "{{shell}}"
+    home: "{{base_dir}}"
+    password: "{{nonroot_pass}}"
+    groups:
+      - wheel
+
+- name: root pass
+  user:
+    name: root
+    password: "{{root_pass}}"
+
+# Fix for Manjaro
+- name: fix systemd network wait service
+  lineinfile:
+    state: present
+    path: /usr/lib/systemd/system/systemd-networkd-wait-online.service
+    regexp: '^ExecStart='
+    line: 'ExecStart=/usr/lib/systemd/systemd-networkd-wait-online -i eth0'
+  when: ansible_lsb.id == "Manjaro-ARM"
+  register: systemdnetwaitfix
+
+- name: reload systemd daemon
+  command: systemctl daemon-reload
+  when: systemdnetwaitfix.changed
 
 - name: Create .ssh dir
   file:
@@ -119,9 +125,6 @@
     state: present
     user: "{{user}}"
     key: "{{ssh_key_public}}"
-
-- name: Set console size
-  ansible.builtin.command: setfont /usr/share/consolefonts/Lat7-Terminus32x16.psf.gz
 
 - name: Set locale
   ansible.builtin.command: localectl set-locale en_US.UTF-8

@@ -1,4 +1,12 @@
 ---
+- name: Make sure the main user is in the docker group
+  user:
+    name: "{{ user }}"
+    append: yes
+    state: present
+    groups:
+      - docker
+
 - name: Add official Docker GPG key
   package:
     name:

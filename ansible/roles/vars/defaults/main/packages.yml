@@ -1,4 +1,8 @@
 packages:
+  pythonsetuptools:
+    default:
+      name: python-setuptools
+
   docker:
     default:
       name: docker

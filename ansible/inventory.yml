@@ -1,8 +1,8 @@
 all:
   hosts:
     raspter02.home:
+    raspter03.home
   children:
-
     influxdb:
       hosts:
         raspter02.home:
