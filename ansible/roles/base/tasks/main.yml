@@ -44,6 +44,7 @@
   package:
     state: latest
     name:
+      - "{{packages.make | pkg_name}}"
       - "{{packages.logrotate | pkg_name}}"
       - "{{packages.htop | pkg_name}}"
       - "{{packages.git | pkg_name}}"

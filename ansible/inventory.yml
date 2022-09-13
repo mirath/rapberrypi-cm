@@ -1,7 +1,7 @@
 all:
   hosts:
     raspter02.home:
-    raspter03.home
+    raspter03.home:
   children:
     influxdb:
       hosts:
@@ -21,3 +21,6 @@ all:
     service-data-volume:
       hosts:
         raspter02.home:
+    nomad-client:
+      hosts:
+        raspter03.home:

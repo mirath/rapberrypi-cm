@@ -22,6 +22,9 @@ vault:
 nomad-server:
 	ANSIBLE_NOCOWS=1 ansible-playbook nomad-server.yml -i inventory.yml -bK
 
+nomad-client:
+	ANSIBLE_NOCOWS=1 ansible-playbook nomad-client.yml -i inventory.yml -bK
+
 consul:
 	ANSIBLE_NOCOWS=1 ansible-playbook consul.yml -i inventory.yml -bK
 

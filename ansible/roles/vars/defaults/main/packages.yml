@@ -50,6 +50,12 @@ packages:
     default:
       name: git
 
+  make:
+    default:
+      name: make
+    Archlinux:
+      name: make
+
   htop:
     default:
       name: htop
