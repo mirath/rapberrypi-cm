@@ -1,0 +1,8 @@
+---
+- name: InfluxDB
+  hosts: influxdb
+  remote_user: "{{user}}"
+  become: yes
+  roles:
+   - vars
+   - influxdb

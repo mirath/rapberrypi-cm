@@ -5,6 +5,9 @@ all:
     tsdb:
       hosts:
         raspter02.home:
+    influxdb:
+      hosts:
+        raspter02.home:
     grafana:
       hosts:
         raspter02.home:

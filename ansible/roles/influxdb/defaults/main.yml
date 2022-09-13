@@ -1,0 +1,4 @@
+influxdb_version: 2.4.0
+influxdb_data_directory: "{{service_data_volume_root}}/influxdb"
+influxdb_user: influxdb
+influxdb_group: influxdb

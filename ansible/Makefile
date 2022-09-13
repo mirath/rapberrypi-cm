@@ -13,6 +13,9 @@ telegraf:
 tsdb:
 	ANSIBLE_NOCOWS=1 ansible-playbook tsdb.yml -i inventory.yml
 
+influxdb:
+	ANSIBLE_NOCOWS=1 ansible-playbook influxdb.yml -i inventory.yml -bK
+
 grafana:
 	ANSIBLE_NOCOWS=1 ansible-playbook grafana.yml -i inventory.yml
 

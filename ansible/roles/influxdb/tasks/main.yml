@@ -1,0 +1,77 @@
+- name: InfluxDB group
+  group:
+    name: "influxdb"
+
+- name: InfluxDB user
+  user:
+    name: "influxdb"
+    group: "influxdb"
+    shell: "/usr/bin/nologin"
+    create_home: false
+    groups:
+      - "influxdb"
+
+- name: Create InfluxDB directories
+  loop:
+    - { user: "root", group: "root", mode: "0775", path: "/etc/influxdb" }
+    - { user: "root", group: "root", mode: "0775", path: "/usr/lib/influxdb/scripts" }
+    - { user: "{{influxdb_user}}", group: "{{influxdb_group}}", mode: "0775", path: "{{influxdb_data_directory}}" }
+    - { user: "{{influxdb_user}}", group: "{{influxdb_group}}", mode: "0775", path: "/var/lib/influxdb" }
+  file:
+    path: "{{item.path}}"
+    state: directory
+    owner: "{{item.user}}"
+    group: "{{item.group}}"
+    mode: "{{item.mode}}"
+
+- name: Download InfluxDB
+  unarchive:
+    src: "https://dl.influxdata.com/influxdb/releases/influxdb2-{{influxdb_version}}-linux-arm64.tar.gz"
+    dest: /tmp/
+    remote_src: yes
+
+- name: Setup InfluxDB binary
+  copy:
+    src: /tmp/influxdb2_linux_arm64/influxd
+    dest: /bin/influxd
+    owner: "{{influxdb_user}}"
+    group: "{{influxdb_group}}"
+    mode: '0774'
+
+- name: Setup InfluxDB config
+  template:
+    src: influxdb.toml.j2
+    dest: /etc/influxdb/influxdb.toml
+    owner: root
+    group: root
+    mode: '0664'
+
+- name: Create InfluxDB defaults
+  copy:
+    src: influxdb.defaults
+    dest: /etc/default/influxdb
+    owner: root
+    group: root
+    mode: '0664'
+
+- name: Create InfluxDB init script
+  copy:
+    src: influxd-systemd-start.sh
+    dest: /usr/lib/influxdb/scripts/influxd-systemd-start.sh
+    owner: "{{influxdb_user}}"
+    group: "{{influxdb_group}}"
+    mode: '0774'
+
+- name: Setup InfluxDB service unit file
+  template:
+    src: influxdb.service.j2
+    dest: /etc/systemd/system/influxdb.service
+    owner: root
+    group: root
+    mode: '0664'
+
+- name: Start InfluxDB
+  service:
+    name: influxdb
+    state: restarted
+    enabled: yes
