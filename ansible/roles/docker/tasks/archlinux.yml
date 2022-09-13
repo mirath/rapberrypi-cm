@@ -17,3 +17,5 @@
   service:
     name: "{{packages.docker|pkg_svc}}"
     state: started
+    enabled: true
+

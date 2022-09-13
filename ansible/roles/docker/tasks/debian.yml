@@ -20,6 +20,7 @@
   service:
     name: "{{packages.docker|pkg_svc}}"
     state: started
+    enabled: true
 
 - name: Make sure the main user is in the docker group
   user:
