@@ -38,6 +38,7 @@
     path: "{{nfs_partition}}"
     src: "service-data-volume.home:{{service_data_volume_root}}/consul"
     fstype: nfs4
+    opts: "defaults,_netdev"
     boot: yes
 
 - name: Create Consul data directory

@@ -1,8 +1,8 @@
 [Unit]
 Description="Consul"
 Documentation=https://www.consul.io/
-Requires=network-online.target
-After=network-online.target
+Requires=network-online.target {{systemd_mount_unit}}.mount
+After=network-online.target {{systemd_mount_unit}}.mount
 ConditionFileNotEmpty=/etc/consul/conf.d/consul.hcl
 
 [Service]
