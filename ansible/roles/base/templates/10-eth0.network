@@ -1,0 +1,7 @@
+[Match]
+MACAddress={{ansible_eth0.macaddress}}
+
+[Network]
+DHCP=ipv4
+LinkLocalAddressing=yes
+IPv6AcceptRA=no

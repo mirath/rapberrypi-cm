@@ -83,7 +83,7 @@
     state: present
     path: /usr/lib/systemd/system/systemd-networkd-wait-online.service
     regexp: '^ExecStart='
-    line: 'ExecStart=/usr/lib/systemd/systemd-networkd-wait-online -i eth0'
+    line: 'ExecStart=/usr/lib/systemd/systemd-networkd-wait-online -i eth0:routable:routable --timeout 60'
   when: ansible_lsb.id == "Manjaro-ARM"
   register: systemdnetwaitfix
 
