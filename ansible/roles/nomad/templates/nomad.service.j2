@@ -3,6 +3,10 @@ Description=Nomad{{ " Server" if is_nomad_server else "" }}
 Documentation=https://www.nomadproject.io/docs/
 Wants=network-online.target
 After=network-online.target
+{% if is_nomad_server %}
+After={{systemd_mount_unit}}.mount
+Requires={{systemd_mount_unit}}.mount
+{% endif %}
 
 # When using Nomad with Consul it is not necessary to start Consul first. These
 # lines start Consul before Nomad as an optimization to avoid Nomad logging
