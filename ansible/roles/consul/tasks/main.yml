@@ -45,6 +45,8 @@
   file:
     path: "{{nfs_partition}}/{{ansible_hostname}}"
     state: directory
+    owner: consul
+    group: consul
     mode: '0775'
 
 - name: Setup Consul config
