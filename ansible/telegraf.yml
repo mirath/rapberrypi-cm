@@ -1,5 +1,5 @@
 ---
-- name: telegraf setup
+- name: Telegraf setup
   hosts: telegraf
   remote_user: "{{user}}"
   become: yes
