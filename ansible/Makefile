@@ -2,7 +2,7 @@ facts:
 	ANSIBLE_NOCOWS=1 sudo ansible localhost -m setup
 
 vars:
-	ANSIBLE_NOCOWS=1 sudo -E ansible-playbook vars.yml --connection=local | sed 's/\\n/\n/g; s/\\"/"/g'
+	ANSIBLE_NOCOWS=1 ansible-playbook vars.yml --connection=local | sed 's/\\n/\n/g; s/\\"/"/g'
 
 local:
 	ANSIBLE_NOCOWS=1 sudo -E ansible-playbook localhost.yml --connection=local
