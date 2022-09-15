@@ -22,7 +22,6 @@ all:
         raspter03.home:
     nomad-client:
       hosts:
-        raspter01.home:
         raspter02.home:
         raspter04.home:
     grafana:
