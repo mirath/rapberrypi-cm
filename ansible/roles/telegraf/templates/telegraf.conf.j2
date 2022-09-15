@@ -123,7 +123,7 @@
    urls = ["http://influxdb.home:8086"]
 
   ## Token for authentication.
-  token = "{{influxdb_token}}"
+  token = "{{ lookup('hashi_vault', 'secret/data/influxdb:token_telegraf') }}"
 
   ## Organization is the name of the organization you wish to write to; must exist.
   organization = "house"

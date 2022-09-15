@@ -1,2 +1,2 @@
 telegraf_version: 1.22.0
-influxdb_token: "{{ lookup('hashi_vault', 'secret/data/influxdb:token_telegraf') }}"
+
