@@ -20,13 +20,14 @@
     group: root
     mode: '0775'
 
-- name: Mount NFS partition for data
+- name: Mount NFS partition for server data
   mount:
     state: mounted
     path: "{{nfs_partition}}"
     src: "service-data-volume.home:{{service_data_volume_root}}/nomad"
     fstype: nfs4
     boot: yes
+  when: is_nomad_server
 
 - name: Create Nomad data directory
   file:
