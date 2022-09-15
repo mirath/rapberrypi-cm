@@ -14,6 +14,11 @@ all:
     vault:
       hosts:
         raspter02.home:
+    telegraf:
+      hosts:
+        raspter02.home:
+        raspter03.home:
+        raspter04.home:
     consul:
       hosts:
         raspter02.home:
