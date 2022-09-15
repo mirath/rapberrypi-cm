@@ -1,14 +1,14 @@
 facts:
 	ANSIBLE_NOCOWS=1 sudo ansible localhost -m setup
 
-local:
-	ANSIBLE_NOCOWS=1 sudo -E ansible-playbook localhost.yml --connection=local
-
 vars:
 	ANSIBLE_NOCOWS=1 sudo -E ansible-playbook vars.yml --connection=local | sed 's/\\n/\n/g; s/\\"/"/g'
 
+local:
+	ANSIBLE_NOCOWS=1 sudo -E ansible-playbook localhost.yml --connection=local
+
 telegraf:
-	ANSIBLE_NOCOWS=1 if test -n "$(SYSTEM)"; then sudo -E ansible-playbook telegraf.yml --connection=local --extra-vars "system_name=$(SYSTEM)"; else echo "ERROR: Must run 'make SYSTEM=<system name>' telegraf"; fi
+	ANSIBLE_NOCOWS=1 sudo -E ansible-playbook telegraf.yml --connection=local
 
 service-data-volume:
 	ANSIBLE_NOCOWS=1 ansible-playbook service_data_volume.yml -i inventory.yml -bK
