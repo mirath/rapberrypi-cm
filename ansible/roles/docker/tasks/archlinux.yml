@@ -1,4 +1,10 @@
 ---
+- name: Install docker
+  package:
+    name:
+      - docker
+      - docker-compose
+
 - name: Make sure the main user is in the docker group
   user:
     name: "{{ user }}"
@@ -6,12 +12,6 @@
     state: present
     groups:
       - docker
-
-- name: Add official Docker GPG key
-  package:
-    name:
-      - docker
-      - docker-compose
 
 - name: Start Docker
   service:
