@@ -1,14 +1,16 @@
 all:
   hosts:
+    raspter01.home:
     raspter02.home:
     raspter03.home:
+    raspter04.home:
   children:
+    service-data-volume:
+      hosts:
+        raspter01.home:
     influxdb:
       hosts:
-        raspter02.home:
-    grafana:
-      hosts:
-        raspter02.home:
+        raspter01.home:
     vault:
       hosts:
         raspter02.home:
@@ -17,10 +19,12 @@ all:
         raspter02.home:
     nomad-server:
       hosts:
-        raspter02.home:
-    service-data-volume:
-      hosts:
-        raspter02.home:
+        raspter03.home:
     nomad-client:
       hosts:
-        raspter03.home:
+        raspter01.home:
+        raspter02.home:
+        raspter04.home:
+    grafana:
+      hosts:
+        raspter02.home:
