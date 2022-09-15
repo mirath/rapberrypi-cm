@@ -25,8 +25,8 @@ vault:
 nomad-server:
 	ANSIBLE_NOCOWS=1 ansible-playbook nomad-server.yml -i inventory.yml -bK
 
-nomad-client:
-	ANSIBLE_NOCOWS=1 ansible-playbook nomad-client.yml -i inventory.yml -bK
+nomad-clients:
+	ANSIBLE_NOCOWS=1 ansible-playbook nomad-clients.yml -i inventory.yml -bK
 
 grafana:
 	ANSIBLE_NOCOWS=1 ansible-playbook grafana.yml -i inventory.yml

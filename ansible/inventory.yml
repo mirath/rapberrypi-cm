@@ -20,7 +20,7 @@ all:
     nomad-server:
       hosts:
         raspter03.home:
-    nomad-client:
+    nomad-clients:
       hosts:
         raspter02.home:
         raspter04.home:
