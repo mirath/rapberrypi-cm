@@ -8,7 +8,7 @@ local:
 	ANSIBLE_NOCOWS=1 sudo -E ansible-playbook localhost.yml --connection=local
 
 telegraf:
-	ANSIBLE_NOCOWS=1 sudo -E ansible-playbook telegraf.yml --connection=local
+	ANSIBLE_NOCOWS=1 sudo -E ansible-playbook telegraf.yml -i inventory.yml -bK
 
 service-data-volume:
 	ANSIBLE_NOCOWS=1 ansible-playbook service_data_volume.yml -i inventory.yml -bK

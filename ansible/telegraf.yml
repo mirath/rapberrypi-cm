@@ -1,8 +1,8 @@
 ---
 - name: telegraf setup
-  hosts: localhost
-  vars:
-    - influxdb_token: "{{ lookup('hashi_vault', 'secret/data/influxdb:token_telegraf') }}"
+  hosts: telegraf
+  remote_user: "{{user}}"
+  become: yes
   roles:
     - vars
     - telegraf
