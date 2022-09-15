@@ -58,11 +58,11 @@
       - "{{packages.sl | pkg_name}}"
       - "{{packages.cowsay | pkg_name}}"
 
-- name: non-root group
+- name: Non-root group
   group:
     name: "{{group}}"
 
-- name: non-root user
+- name: Non-root user
   user:
     name: "{{user}}"
     group: "{{group}}"
@@ -72,13 +72,13 @@
     groups:
       - wheel
 
-- name: root pass
+- name: Root pass
   user:
     name: root
     password: "{{root_pass}}"
 
 # Fix for Manjaro
-- name: fix systemd network wait service
+- name: Fix systemd network wait service
   lineinfile:
     state: present
     path: /usr/lib/systemd/system/systemd-networkd-wait-online.service
@@ -87,9 +87,17 @@
   when: ansible_lsb.id == "Manjaro-ARM"
   register: systemdnetwaitfix
 
-- name: reload systemd daemon
+- name: Reload systemd daemon
   command: systemctl daemon-reload
   when: systemdnetwaitfix.changed
+
+- name: Configure eth0
+  template:
+    srd: 10-eth0.network.j2
+    dest: "/etc/systemd/network/10-eth0.network"
+    owner: "root"
+    group: "root"
+    mode: '0664'
 
 - name: Create .ssh dir
   file:

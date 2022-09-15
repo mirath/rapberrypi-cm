@@ -31,7 +31,7 @@
 
 - name: Create Nomad data directory
   file:
-    path: "{{nfs_partition}}/{{ansible_hostname}}"
+    path: "{{nfs_partition}}/{{data_subdirectory}}"
     state: directory
     owner: root
     group: root
