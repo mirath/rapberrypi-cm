@@ -11,25 +11,25 @@ telegraf-local:
 	ANSIBLE_NOCOWS=1 sudo -E ansible-playbook telegraf-local.yml --connection=local
 
 telegraf:
-	ANSIBLE_NOCOWS=1 ansible-playbook telegraf.yml -i inventory.yml -bK
+	ANSIBLE_NOCOWS=1 ansible-playbook telegraf.yml -i inventory.yml -b
 
 service-data-volume:
-	ANSIBLE_NOCOWS=1 ansible-playbook service_data_volume.yml -i inventory.yml -bK
+	ANSIBLE_NOCOWS=1 ansible-playbook service_data_volume.yml -i inventory.yml -b
 
 influxdb:
-	ANSIBLE_NOCOWS=1 ansible-playbook influxdb.yml -i inventory.yml -bK
+	ANSIBLE_NOCOWS=1 ansible-playbook influxdb.yml -i inventory.yml -b
 
 consul:
-	ANSIBLE_NOCOWS=1 ansible-playbook consul.yml -i inventory.yml -bK
+	ANSIBLE_NOCOWS=1 ansible-playbook consul.yml -i inventory.yml -b
 
 vault:
-	ANSIBLE_NOCOWS=1 sudo -E ansible-playbook vault.yml -i inventory.yml -bK
+	ANSIBLE_NOCOWS=1 sudo -E ansible-playbook vault.yml -i inventory.yml -b
 
 nomad-server:
-	ANSIBLE_NOCOWS=1 ansible-playbook nomad-server.yml -i inventory.yml -bK
+	ANSIBLE_NOCOWS=1 ansible-playbook nomad-server.yml -i inventory.yml -b
 
 nomad-clients:
-	ANSIBLE_NOCOWS=1 ansible-playbook nomad-clients.yml -i inventory.yml -bK
+	ANSIBLE_NOCOWS=1 ansible-playbook nomad-clients.yml -i inventory.yml -b
 
 grafana:
 	ANSIBLE_NOCOWS=1 ansible-playbook grafana.yml -i inventory.yml
