@@ -38,6 +38,7 @@
     owner: "{{influxdb_user}}"
     group: "{{influxdb_group}}"
     mode: '0774'
+    remote_src: yes
 
 - name: Setup InfluxDB config
   template:
