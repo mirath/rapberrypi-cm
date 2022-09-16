@@ -10,6 +10,11 @@
     groups:
       - "vault"
 
+- name: Install unzip
+  package:
+    state: latest
+    name: "{{packages.unzip | pkg_name}}"
+
 - name: Download Vault
   unarchive:
     src: "https://releases.hashicorp.com/vault/{{vault_version}}/vault_{{vault_version}}_linux_arm64.zip"
