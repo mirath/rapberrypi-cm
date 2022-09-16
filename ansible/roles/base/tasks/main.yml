@@ -62,6 +62,14 @@
   group:
     name: "{{group}}"
 
+- name: Set passwordless sudo
+  copy:
+    dest: "/etc/sudoers.d/10-passworless-sudo"
+    src: "10-passwordless-sudo"
+    owner: "root"
+    group: "root"
+    mode: '0400'
+
 - name: Non-root user
   user:
     name: "{{user}}"
@@ -71,6 +79,7 @@
     password: "{{nonroot_pass}}"
     groups:
       - wheel
+      - sudo
 
 - name: Root pass
   user:
