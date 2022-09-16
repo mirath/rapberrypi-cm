@@ -23,6 +23,7 @@
     owner: vault
     group: vault
     mode: '0774'
+    remote_src: yes
 
 - name: Create Vault config directory
   file:

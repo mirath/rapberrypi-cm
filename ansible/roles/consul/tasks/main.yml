@@ -23,6 +23,7 @@
     owner: consul
     group: consul
     mode: '0774'
+    remote_src: yes
 
 - name: Create Consul config directory
   file:
