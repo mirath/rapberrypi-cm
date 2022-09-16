@@ -7,6 +7,9 @@ vars:
 local:
 	ANSIBLE_NOCOWS=1 sudo -E ansible-playbook localhost.yml --connection=local
 
+telegraf-local:
+	ANSIBLE_NOCOWS=1 sudo -E ansible-playbook telegraf.yml --connection=local
+
 telegraf:
 	ANSIBLE_NOCOWS=1 ansible-playbook telegraf.yml -i inventory.yml -bK
 
