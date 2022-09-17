@@ -1,0 +1,10 @@
+---
+- name: Consul clients
+  hosts: consul-clients
+  remote_user: "{{user}}"
+  become: yes
+  roles:
+   - vars
+   - consul
+  vars:
+    is_consul_server: false

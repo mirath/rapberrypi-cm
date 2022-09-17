@@ -1,20 +1,22 @@
 datacenter = "east-aws"
-data_dir   = "{{nfs_partition}}/{{ansible_host}}"
+data_dir   = "{{data_directory}}/{{data_subdirectory}}"
 log_level  = "INFO"
 
 bind_addr  = "{{ansible_eth0.ipv4.address}}"
 addresses {
     http = "0.0.0.0"
 }
-ui_config {
-    enabled = true
-}
 
 datacenter = "home"
 node_name  = "{{ansible_host}}"
 
+{% if is_consul_server %}
 server           = true
 bootstrap_expect = 1
+ui_config {
+    enabled = true
+}
+{% endif %}
 
 telemetry {
   statsite_address = "127.0.0.1:2180"
@@ -24,3 +26,14 @@ log_json  = true
 log_level = "info"
 log_rotate_bytes     = 524288000 # 500MiB
 log_rotate_max_files = 2
+
+connect {
+  enabled = true
+}
+
+tls {
+  defaults {
+    verify_incoming = false
+    verify_outgoing = false
+  }
+}

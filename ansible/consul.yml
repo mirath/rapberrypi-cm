@@ -1,8 +1,0 @@
----
-- name: Consul
-  hosts: consul
-  remote_user: "{{user}}"
-  become: yes
-  roles:
-   - vars
-   - consul

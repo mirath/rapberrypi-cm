@@ -1,3 +1,5 @@
 consul_version: 1.13.1
-nfs_partition: /opt/consul
+data_directory: /opt/consul
 systemd_mount_unit: opt-consul
+data_subdirectory: "{{ ansible_host if is_consul_server else ''}}"
+

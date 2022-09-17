@@ -27,6 +27,7 @@
     path: "{{data_directory}}"
     src: "service-data-volume.home:{{service_data_volume_root}}/nomad"
     fstype: nfs4
+    opts: "defaults,_netdev"
     boot: yes
   when: is_nomad_server
 
