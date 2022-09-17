@@ -3,6 +3,9 @@ data_dir   = "{{data_directory}}/{{data_subdirectory}}"
 log_level  = "INFO"
 
 bind_addr  = "{{ansible_eth0.ipv4.address}}"
+ports {
+  grpc = 8502
+}
 addresses {
   http = "0.0.0.0"
   dns  = "0.0.0.0"
