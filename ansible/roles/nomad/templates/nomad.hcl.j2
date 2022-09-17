@@ -17,7 +17,10 @@ server {
 }
 
 client {
-    enabled = true
+  enabled = true
+  meta = {
+    "connect.sidecar_image" = "envoyproxy/envoy:v1.23.1"
+  }
 }
 
 plugin "raw_exec" {
