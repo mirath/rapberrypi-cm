@@ -1,7 +1,12 @@
 job "grafana" {
-  datacenters = ["home"]
+  meta {
+    # https://github.com/hashicorp/nomad/issues/3093
+    force_restart = "a"
+  }
 
   type = "service"
+
+  datacenters = ["home"]
 
   constraint {
     attribute = "${node.unique.name}"
@@ -15,13 +20,13 @@ job "grafana" {
       mode = "host"
       port "web" {
 	static = "3000"
-	to = "3000"
+	to     = "3000"
       }
     }
 
     volume "grafana.data" {
       type            = "csi"
-      source          = "nfs"
+      source          = "nfs-grafana"
       access_mode     = "single-node-writer"
       attachment_mode = "file-system"
     }
@@ -48,8 +53,8 @@ EOT
       }
 
       env {
-	GF_SECURITY_ADMIN_USER = "admin"
-	GF_AUTH_ANONYMOUS_ENABLED = "true"
+	GF_SECURITY_ADMIN_USER     = "admin"
+	GF_AUTH_ANONYMOUS_ENABLED  = "true"
 	GF_AUTH_ANONYMOUS_ORG_NAME = "Main Org."
 	GF_AUTH_ANONYMOUS_ORG_ROLE = "Editor"
       }
@@ -61,7 +66,7 @@ EOT
 
       volume_mount {
 	volume      = "grafana.data"
-	destination = "${NOMAD_ALLOC_DIR}/var/lib/grafana"
+	destination = "/var/lib/grafana"
       }
     }
   }
