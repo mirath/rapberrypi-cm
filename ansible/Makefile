@@ -19,8 +19,8 @@ service-data-volume:
 influxdb:
 	ANSIBLE_NOCOWS=1 ansible-playbook influxdb.yml -i inventory.yml -b
 
-consul:
-	ANSIBLE_NOCOWS=1 ansible-playbook consul.yml -i inventory.yml -b
+consul-server:
+	ANSIBLE_NOCOWS=1 ansible-playbook consul-server.yml -i inventory.yml -b
 
 vault:
 	ANSIBLE_NOCOWS=1 sudo -E ansible-playbook vault.yml -i inventory.yml -b
@@ -31,5 +31,5 @@ nomad-server:
 nomad-clients:
 	ANSIBLE_NOCOWS=1 ansible-playbook nomad-clients.yml -i inventory.yml -b
 
-grafana:
-	ANSIBLE_NOCOWS=1 ansible-playbook grafana.yml -i inventory.yml
+consul-clients:
+	ANSIBLE_NOCOWS=1 ansible-playbook consul-clients.yml -i inventory.yml -b

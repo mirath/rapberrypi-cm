@@ -1,9 +1,13 @@
 [Unit]
-Description="Consul"
+Description=Consul{{ " Server" if is_consul_server else "" }}
 Documentation=https://www.consul.io/
-Requires=network-online.target {{systemd_mount_unit}}.mount
-After=network-online.target {{systemd_mount_unit}}.mount
+Requires=network-online.target
+After=network-online.target
 ConditionFileNotEmpty=/etc/consul/conf.d/consul.hcl
+{% if is_consul_server %}
+After={{systemd_mount_unit}}.mount
+Requires={{systemd_mount_unit}}.mount
+{% endif %}
 
 [Service]
 User=consul

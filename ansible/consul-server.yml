@@ -8,4 +8,4 @@
    - consul
   vars:
     is_consul_server: true
-   
+
