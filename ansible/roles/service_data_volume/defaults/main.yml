@@ -4,8 +4,5 @@ nfs_anon_id: 1234
 mount_directory: "{{service_data_volume_root}}"
 dirs:
   - grafana
-  - influxdb
-  - elasticsearch
   - consul
   - nomad
-  - terraform

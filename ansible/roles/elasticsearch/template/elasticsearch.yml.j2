@@ -1,9 +1,11 @@
 discovery.type: single-node
 
-cluster.name: loltracker
+path.data: {{elasticsearch_data_directory}}
+
+cluster.name: house
 
 xpack.security.enabled: false
-xpack.security.authc.anonymous.username: loltracker
+xpack.security.authc.anonymous.username: house
 xpack.security.authc.anonymous.roles: admin
 xpack.security.authc.anonymous.authz_exception: false
 xpack.security.autoconfiguration.enabled: false

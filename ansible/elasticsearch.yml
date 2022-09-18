@@ -1,5 +1,5 @@
 ---
-- name: elasticsearch
+- name: Elasticsearch
   hosts: elasticsearch
   remote_user: "{{user}}"
   become: yes

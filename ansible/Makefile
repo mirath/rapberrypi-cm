@@ -19,6 +19,9 @@ service-data-volume:
 influxdb:
 	ANSIBLE_NOCOWS=1 ansible-playbook influxdb.yml -i inventory.yml -b
 
+elasticsearch:
+	ANSIBLE_NOCOWS=1 ansible-playbook elasticsearch.yml -i inventory.yml -b
+
 consul-server:
 	ANSIBLE_NOCOWS=1 ansible-playbook consul-server.yml -i inventory.yml -b
 

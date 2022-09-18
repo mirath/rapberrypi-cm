@@ -1,38 +1,80 @@
 ---
-- name: create docker compose service directory
+- name: Create Elasticsearch group
+  group:
+    name: "elasticsearch"
+
+- name: Create Elasticsearch user
+  user:
+    name: "elasticsearch"
+    group: "elasticsearch"
+    shell: "/usr/bin/nologin"
+    create_home: false
+    groups:
+      - "elasticsearch"
+
+- name: Create Elasticsearch directories
+  loop:
+    - { user: "root", group: "root", path: "/etc/elasticsearch" }
+    - { user: "elasticsearch", group: "elasticsearch", path: "{{elasticsearch_data_directory}}" }
+    - { user: "elasticsearch", group: "elasticsearch", path: "/usr/share/elasticsearch" }
+    - { user: "elasticsearch", group: "elasticsearch", path: "/var/run/elasticsearch" }
   file:
-    path: /etc/docker/compose/elasticsearch
-    owner: root
-    group: root
+    path: {{item.path}}
+    owner: {{item.user}}
+    group: {{item.group}}
     mode: '0775'
     state: directory
 
-- name: setup docker compose file
-  template:
-    src: docker-compose.yml
-    dest: /etc/docker/compose/elasticsearch/docker-compose.yml
+- name: Set max_map_count kernel setting
+  sysctl:
+    name: 'vm.max_map_count'
+    value: '262144'
+    sysctl_file: /etc/sysctl.d/10-es-maxmapcount
+    reload: yes
+
+- name: Download Elasticsearch
+  unarchive:
+    src: "https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-{{elasticsearch_version}}-linux-aarch64.tar.gz"
+    dest: /usr/share/elasticsearch
+    owner: elasticsearch
+    group: elasticsearch
+    extra_opts: ["--strip-components=1"]
+    remote_src: yes
+
+- name: Setup Elasticsearch env
+  copy:
+    src: elasticsearch.env
+    dest: /etc/defaults/elasticsearch
     owner: root
     group: root
-    mode: '0644'
+    mode: '0664'
+  register: env
 
-- name: setup Elasticsearch config
-  template:
+- name: Setup Elasticsearch config
+  copy:
     src: elasticsearch.yml
-    dest: /etc/docker/compose/elasticsearch/elasticsearch.yml
+    dest: /etc/elasticsearch/elasticsearch.yml
     owner: root
     group: root
-    mode: '0644'
+    mode: '0664'
+  register: config
 
-- name: setup service unit
+- name: Setup service unit
   copy:
     src: elasticsearch.service
     dest: /etc/systemd/system/elasticsearch.service
     owner: root
     group: root
-    mode: '0644'
+    mode: '0664'
+  register: unit
 
-- name: start Elasticsearch
+- name: Reload daemons
+  cmd: systemctl daemon-reload
+  when: unit.changed
+
+- name: Start Elasticsearch
   service:
     name: elasticsearch
     state: restarted
     enabled: yes
+  when: config.changed or unit.changed or env.changed

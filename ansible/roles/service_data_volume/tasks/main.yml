@@ -65,7 +65,7 @@
     state: directory
     owner: "{{nfs_anon_usergroup}}"
     group: "{{nfs_anon_usergroup}}"
-    mode: '0775'
+    mode: '0777'
 
 - name: Create exports directory
   file:

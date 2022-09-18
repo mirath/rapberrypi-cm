@@ -11,6 +11,9 @@ all:
     influxdb:
       hosts:
         raspter01.home:
+    elasticsearch:
+      hosts:
+        raspter01.home:
     vault:
       hosts:
         raspter02.home:
