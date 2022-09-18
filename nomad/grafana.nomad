@@ -42,13 +42,15 @@ job "grafana" {
 
       service {
 	name = "grafana"
+	address = "grafana.home"
+	port    = "web"
 
 	check {
 	  type      = "http"
 	  name      = "grafana.health"
 	  path      = "/api/health"
 	  interval  = "30s"
-	  timeout   = "10s"
+	  timeout   = "30s"
 	  port      = "web"
 
 	  check_restart {
