@@ -34,8 +34,28 @@ job "grafana" {
     task "grafana.server" {
       driver = "docker"
 
+      restart {
+	attempts = 5
+	delay    = "30s"
+	mode     = "delay"
+      }
+
       service {
 	name = "grafana"
+
+	check {
+	  type      = "http"
+	  name      = "grafana.health"
+	  path      = "/api/health"
+	  interval  = "30s"
+	  timeout   = "10s"
+	  port      = "web"
+
+	  check_restart {
+	    limit = 3
+	    grace = "30s"
+	  }
+	}
       }
 
       vault {
