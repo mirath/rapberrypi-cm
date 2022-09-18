@@ -19,9 +19,9 @@
     - { user: "elasticsearch", group: "elasticsearch", path: "/usr/share/elasticsearch" }
     - { user: "elasticsearch", group: "elasticsearch", path: "/var/run/elasticsearch" }
   file:
-    path: {{item.path}}
-    owner: {{item.user}}
-    group: {{item.group}}
+    path: "{{item.path}}"
+    owner: "{{item.user}}"
+    group: "{{item.group}}"
     mode: '0775'
     state: directory
 
@@ -44,7 +44,7 @@
 - name: Setup Elasticsearch env
   copy:
     src: elasticsearch.env
-    dest: /etc/defaults/elasticsearch
+    dest: /etc/default/elasticsearch
     owner: root
     group: root
     mode: '0664'
@@ -69,7 +69,7 @@
   register: unit
 
 - name: Reload daemons
-  cmd: systemctl daemon-reload
+  command: systemctl daemon-reload
   when: unit.changed
 
 - name: Start Elasticsearch

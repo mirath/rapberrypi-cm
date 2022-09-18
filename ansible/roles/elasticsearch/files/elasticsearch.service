@@ -18,12 +18,12 @@ Environment=PID_DIR=${PID_DIR}
 Environment=ES_SD_NOTIFY=true
 EnvironmentFile=-/etc/defaults/elasticsearch
 
-WorkingDirectory=${ES_HOME}
+WorkingDirectory=/usr/share/elasticsearch
 
 User=elasticsearch
 Group=elasticsearch
 
-ExecStart=${ES_HOME}/bin/systemd-entrypoint -p ${PID_DIR}/elasticsearch.pid --quiet
+ExecStart=/usr/share/elasticsearch/bin/systemd-entrypoint -p ${PID_DIR}/elasticsearch.pid --quiet
 
 # StandardOutput is configured to redirect to journalctl since
 # some error messages may be logged in standard output before
@@ -41,7 +41,7 @@ LimitNOFILE=65535
 LimitNPROC=4096
 
 # ???
-LimitMEMLOCK=infinity
+#LimitMEMLOCK=infinity
 
 # Specifies the maximum size of virtual memory
 LimitAS=infinity
