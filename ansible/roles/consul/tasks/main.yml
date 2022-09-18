@@ -58,6 +58,7 @@
     owner: consul
     group: consul
     mode: '0644'
+  register: config
 
 - name: Create Consul defaults
   file:
@@ -66,6 +67,7 @@
     owner: consul
     group: consul
     mode: '0554'
+  register: env
 
 - name: Setup Consul service unit file
   template:
@@ -74,9 +76,15 @@
     owner: consul
     group: consul
     mode: '0644'
+  register: unit
+
+- name: Reload daemons
+  command: systemctl daemon-reload
+  when: unit.changed
 
 - name: Start Consul
   service:
     name: consul
     state: restarted
     enabled: yes
+  when: config.changed or env.changed or unit.changed

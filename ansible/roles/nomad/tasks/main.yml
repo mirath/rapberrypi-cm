@@ -47,14 +47,6 @@
     group: root
     mode: '0664'
 
-- name: Create Nomad defaults
-  file:
-    path: /etc/default/nomad
-    state: touch
-    owner: root
-    group: root
-    mode: '0664'
-
 - name: Create CNI binaries folder
   file:
     path: /opt/cni/bin
@@ -78,6 +70,15 @@
     group: root
     mode: '0664'
 
+- name: Create Nomad defaults
+  file:
+    path: /etc/default/nomad
+    state: touch
+    owner: root
+    group: root
+    mode: '0664'
+  register: env
+
 - name: Setup Nomad service unit file
   template:
     src: nomad.service.j2
@@ -85,9 +86,15 @@
     owner: root
     group: root
     mode: '0664'
+  register: unit
+
+- name: Reload daemons
+  command: systemctl daemon-reload
+  when: unit.changed
 
 - name: Start Nomad
   service:
     name: nomad
     state: restarted
     enabled: yes
+  when: config.changed or env.changed or unit.changed
