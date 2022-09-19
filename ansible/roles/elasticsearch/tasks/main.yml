@@ -14,7 +14,6 @@
 
 - name: Create Elasticsearch directories
   loop:
-    - { user: "root", group: "root", path: "/etc/elasticsearch" }
     - { user: "elasticsearch", group: "elasticsearch", path: "{{elasticsearch_data_directory}}" }
     - { user: "elasticsearch", group: "elasticsearch", path: "/usr/share/elasticsearch" }
     - { user: "elasticsearch", group: "elasticsearch", path: "/var/run/elasticsearch" }
@@ -51,12 +50,13 @@
   register: env
 
 - name: Setup Elasticsearch config
-  copy:
-    src: elasticsearch.yml
-    dest: /etc/elasticsearch/elasticsearch.yml
-    owner: root
-    group: root
+  template:
+    src: elasticsearch.yml.j2
+    dest: /usr/share/elasticsearch/config/elasticsearch.yml
+    owner: elasticsearch
+    group: elasticsearch
     mode: '0664'
+    backup: yes
   register: config
 
 - name: Setup service unit

@@ -5,25 +5,23 @@ Wants=network-online.target
 After=network-online.target
 
 [Service]
-Type=notify
+#Type=notify
 # the elasticsearch process currently sends the notifications back to systemd
 # and for some reason exec does not work (even though it is a child). We should change
 # this notify access back to main (the default), see https://github.com/elastic/elasticsearch/issues/86475
 NotifyAccess=all
 RuntimeDirectory=elasticsearch
 PrivateTmp=true
-Environment=ES_HOME=${ES_HOME}
-Environment=ES_PATH_CONF=${ES_PATH_CONF}
-Environment=PID_DIR=${PID_DIR}
-Environment=ES_SD_NOTIFY=true
-EnvironmentFile=-/etc/defaults/elasticsearch
+Environment=PID_DIR=/var/run/elasticsearch
+EnvironmentFile=/etc/default/elasticsearch
+PassEnvironment=ES_HOME ES_JAVA_HOME ES_PATH_HOME ES_JAVA_OPTS RESTART_ON_UPGRADE ES_SD_NOTIFY
 
 WorkingDirectory=/usr/share/elasticsearch
 
 User=elasticsearch
 Group=elasticsearch
 
-ExecStart=/usr/share/elasticsearch/bin/systemd-entrypoint -p ${PID_DIR}/elasticsearch.pid --quiet
+ExecStart=/usr/share/elasticsearch/bin/elasticsearch -p ${PID_DIR}/elasticsearch.pid --quiet
 
 # StandardOutput is configured to redirect to journalctl since
 # some error messages may be logged in standard output before
@@ -65,7 +63,7 @@ SendSIGKILL=no
 SuccessExitStatus=143
 
 # Allow a slow startup before the systemd notifier module kicks in to extend the timeout
-TimeoutStartSec=75
+TimeoutStartSec=5m
 
 [Install]
 WantedBy=multi-user.target
