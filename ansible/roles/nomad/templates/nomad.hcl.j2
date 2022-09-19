@@ -8,7 +8,7 @@ advertise {
     serf = "{{ansible_eth0.ipv4.address}}"
 }
 
-name       = "{{ansible_host}}"
+name       = "{{ansible_nodename}}"
 datacenter = "home"
 
 server {

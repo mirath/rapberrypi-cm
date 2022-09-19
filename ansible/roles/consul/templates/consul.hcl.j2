@@ -13,7 +13,7 @@ addresses {
 }
 
 datacenter = "home"
-node_name  = "{{ansible_host}}"
+node_name  = "{{ansible_nodename}}"
 
 {% if is_consul_server %}
 server           = true
