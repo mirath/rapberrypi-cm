@@ -6,4 +6,3 @@ dirs:
   - grafana
   - consul
   - nomad
-  - kibana
