@@ -10,6 +10,12 @@ local:
 telegraf-local:
 	ANSIBLE_NOCOWS=1 sudo -E ansible-playbook telegraf-local.yml --connection=local
 
+consul-local:
+	ANSIBLE_NOCOWS=1 sudo -E ansible-playbook consul-local.yml --connection=local
+
+nomad-local:
+	ANSIBLE_NOCOWS=1 sudo -E ansible-playbook nomad-local.yml --connection=local
+
 telegraf:
 	ANSIBLE_NOCOWS=1 ansible-playbook telegraf.yml -i inventory.yml -b
 

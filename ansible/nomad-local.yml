@@ -1,0 +1,8 @@
+---
+- name: Nomad local setup
+  hosts: localhost
+  roles:
+    - vars
+    - nomad
+  vars:
+    is_nomad_server: false

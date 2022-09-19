@@ -46,6 +46,7 @@
     owner: root
     group: root
     mode: '0664'
+  register: config
 
 - name: Create CNI binaries folder
   file:

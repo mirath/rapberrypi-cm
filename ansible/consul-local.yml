@@ -1,0 +1,8 @@
+---
+- name: Consul local setup
+  hosts: localhost
+  roles:
+    - vars
+    - consul
+  vars:
+    is_consul_server: false
