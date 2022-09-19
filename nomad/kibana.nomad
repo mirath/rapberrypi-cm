@@ -24,13 +24,6 @@ job "kibana" {
       }
     }
 
-    volume "kibana.data" {
-      type            = "csi"
-      source          = "nfs-kibana"
-      access_mode     = "single-node-writer"
-      attachment_mode = "file-system"
-    }
-
     task "kibana.server" {
       driver = "docker"
 
@@ -48,7 +41,7 @@ job "kibana" {
 	check {
 	  type      = "http"
 	  name      = "kibana.health"
-	  path      = "/status"
+	  path      = "/api/status"
 	  interval  = "30s"
 	  timeout   = "30s"
 	  port      = "web"
@@ -60,14 +53,14 @@ job "kibana" {
 	}
       }
 
-      env {
+      env = {
 	"sever.name"                        = "house"
-	"server.ssl.enabled"                = "false"
+        "server.ssl.enabled"                = "false"
 	"xpack.security.authc.http.enabled" = "false"
       }
 
       config {
-	image = "kibana/kibana:8.4.1"
+	image = "kibana:8.4.1"
 	ports = ["web"]
       }
     }
