@@ -24,6 +24,13 @@ job "kibana" {
       }
     }
 
+    volume "kibana.data" {
+      type            = "csi"
+      source          = "nfs-kibana"
+      access_mode     = "single-node-writer"
+      attachment_mode = "file-system"
+    }
+
     task "kibana.server" {
       driver = "docker"
 
@@ -53,15 +60,31 @@ job "kibana" {
 	}
       }
 
+      template {
+	data = <<EOT
+server.host: 0.0.0.0
+server.shutdownTimeout: 5s
+elasticsearch.hosts: ['http://elasticsearch.home:9200']
+monitoring.ui.container.elasticsearch.enabled: true
+EOT
+	destination = "/usr/share/kibana/config/kibana.yml"
+      }
+
       env = {
 	"sever.name"                        = "house"
-        "server.ssl.enabled"                = "false"
+	"server.ssl.enabled"                = "false"
 	"xpack.security.authc.http.enabled" = "false"
+	"path.data"                         = "/var/lib/kibana"
       }
 
       config {
 	image = "kibana:8.4.1"
 	ports = ["web"]
+      }
+
+      volume_mount {
+	volume      = "kibana.data"
+	destination = "/var/lib/kibana"
       }
     }
   }
