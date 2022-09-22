@@ -60,6 +60,7 @@ job "kibana" {
 	}
       }
 
+      # Kibana config
       template {
 	data = <<EOT
 server.host: 0.0.0.0
@@ -67,24 +68,44 @@ server.shutdownTimeout: 5s
 elasticsearch.hosts: ['http://elasticsearch.home:9200']
 monitoring.ui.container.elasticsearch.enabled: true
 EOT
-	destination = "/usr/share/kibana/config/kibana.yml"
+	destination = "config/kibana.yml"
+      }
+
+      # NodeJS config
+      template {
+	data = <<EOT
+## Node command line options
+## See `node --help` and `node --v8-options` for available options
+## Please note you should specify one option per line
+
+## max size of old space in megabytes
+#--max-old-space-size=4096
+
+## do not terminate process on unhandled promise rejection
+ --unhandled-rejections=warn
+EOT
+	destination = "config/node.options"
       }
 
       env = {
 	"sever.name"                        = "house"
 	"server.ssl.enabled"                = "false"
 	"xpack.security.authc.http.enabled" = "false"
-	"path.data"                         = "/var/lib/kibana"
       }
 
       config {
 	image = "kibana:8.4.1"
 	ports = ["web"]
+	mount {
+	  type = "bind"
+	  source = "config"
+	  target = "/usr/share/kibana/config"
+	}
       }
 
       volume_mount {
 	volume      = "kibana.data"
-	destination = "/var/lib/kibana"
+	destination = "/usr/share/kibana/data"
       }
     }
   }
