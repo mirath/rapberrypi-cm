@@ -1,0 +1,100 @@
+job "registry" {
+  meta {
+    # https://github.com/hashicorp/nomad/issues/3093
+    force_restart = "a"
+  }
+
+  type = "service"
+
+  datacenters = ["home"]
+
+  constraint {
+    attribute = "${node.unique.name}"
+    value     = "raspter03.home"
+  }
+
+  group "registry.server" {
+    count = 1
+
+    network {
+      mode = "host"
+      port "web" {
+	static = "5000"
+	to     = "5000"
+      }
+      port "debug" {
+	static = "5001"
+	to     = "5001"
+      }
+    }
+
+    volume "registry.data" {
+      type            = "csi"
+      source          = "nfs-registry"
+      access_mode     = "single-node-writer"
+      attachment_mode = "file-system"
+    }
+
+    task "registry.server" {
+      driver = "docker"
+
+      restart {
+	attempts = 5
+	delay    = "30s"
+	mode     = "delay"
+      }
+
+      service {
+	name = "registry"
+	address = "registry.home"
+	port    = "web"
+
+	check {
+	  type      = "http"
+	  name      = "registry.health"
+	  path      = "/"
+	  interval  = "30s"
+	  timeout   = "30s"
+	  port      = "web"
+
+	  check_restart {
+	    limit = 0
+	    grace = "30s"
+	  }
+	}
+      }
+
+      # Registry config
+      template {
+	data = <<EOT
+version: 0.1
+log:
+  level: debug
+storage:
+    filesystem:
+        rootdirectory: /var/lib/registry
+http:
+    addr: 0.0.0.0:5000
+    debug:
+        addr: 0.0.0.0:5001
+EOT
+	destination = "config/config.yml"
+      }
+
+      config {
+	image = "registry:2"
+	ports = ["web", "debug"]
+	mount {
+	  type = "bind"
+	  source = "config"
+	  target = "/etc/docker/registry/"
+	}
+      }
+
+      volume_mount {
+	volume      = "registry.data"
+	destination = "/var/lib/registry/"
+      }
+    }
+  }
+}
