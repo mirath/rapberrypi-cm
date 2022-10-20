@@ -2,9 +2,11 @@ version: 0.1
 log:
   level: debug
 storage:
-    filesystem:
-        rootdirectory: {{registry_data_dir}}
+  delete:
+    enabled: true
+  filesystem:
+    rootdirectory: {{registry_data_dir}}
 http:
-    addr: 0.0.0.0:5000
-    debug:
-        addr: 0.0.0.0:5001
+  addr: 0.0.0.0:5000
+  debug:
+    addr: 0.0.0.0:5001
