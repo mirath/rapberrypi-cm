@@ -1,0 +1,21 @@
+[Unit]
+Description=Docker registry UI
+Documentation=https://github.com/Joxit/docker-registry-ui/tree/main/examples
+Requires=docker.service
+After=docker.service
+
+[Service]
+Restart=always
+ExecStartPre=-/usr/bin/docker kill registry-ui
+ExecStartPre=-/usr/bin/docker rm registry-ui
+
+ExecStart=/usr/bin/docker run \
+			  -p 80:80 \
+			  --env-file /etc/default/registry-ui \
+			  --name registry-ui \
+                          joxit/docker-registry-ui:{{registry_ui_version}}
+ExecStop=/usr/bin/docker stop registry-ui
+ExecStopPost=/usr/bin/docker rm -f registry-ui
+
+[Install]
+WantedBy=mutli-user.target

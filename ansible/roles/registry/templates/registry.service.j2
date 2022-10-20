@@ -1,0 +1,15 @@
+[Unit]
+Description=Docker registry
+Documentation=https://docs.docker.com/registry/configuration/
+After=network-online.target
+
+[Service]
+User=registry
+Group=registry
+EnvironmentFile=-/etc/default/registry
+Restart=on-failure
+Type=exec
+ExecStart=registry serve {{registry_config_dir}}/config.yml
+
+[Install]
+WantedBy=multi-user.target

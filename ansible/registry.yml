@@ -1,0 +1,8 @@
+---
+- name: Registry
+  hosts: registry
+  remote_user: "{{user}}"
+  become: yes
+  roles:
+   - vars
+   - registry

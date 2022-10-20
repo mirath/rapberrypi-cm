@@ -17,6 +17,9 @@ all:
     vault:
       hosts:
         raspter02.home:
+    registry:
+      hosts:
+        raspter02.home:
     consul-server:
       hosts:
         raspter02.home:

@@ -1,0 +1,110 @@
+- name: Registry group
+  group:
+    name: "registry"
+
+- name: Registry user
+  user:
+    name: "registry"
+    group: "registry"
+    shell: "/usr/bin/nologin"
+    create_home: false
+    groups:
+      - "registry"
+
+- name: Create the registry directories
+  loop:
+    - { user: "registry", group: "registry", mode: "0775", path: "{{registry_config_dir}}" }
+    - { user: "registry", group: "registry", mode: "0775", path: "{{registry_data_dir}}" }
+  file:
+    path: "{{item.path}}"
+    state: directory
+    owner: "{{item.user}}"
+    group: "{{item.group}}"
+    mode: "{{item.mode}}"
+
+- name: Download the registry
+  unarchive:
+    src: "https://github.com/distribution/distribution/releases/download/v2.8.1/registry_{{registry_version}}_linux_arm64.tar.gz"
+    dest: /tmp/
+    remote_src: yes
+
+- name: Setup the registry binary
+  copy:
+    src: /tmp/registry
+    dest: /bin/registry
+    owner: registry
+    group: registry
+    mode: '0775'
+    remote_src: yes
+
+- name: Setup Registry config
+  template:
+    src: config.yml.j2
+    dest: "{{registry_config_dir}}/config.yml"
+    owner: registry
+    group: registry
+    mode: '0664'
+  register: config_registry
+
+- name: Mount NFS partition for data
+  mount:
+    state: mounted
+    path: "{{registry_data_dir}}"
+    src: "service-data-volume.home:{{service_data_volume_root}}/registry"
+    fstype: nfs4
+    opts: "defaults,_netdev"
+    boot: yes
+
+- name: Create Registry defaults
+  copy:
+    src: registry.defaults
+    dest: /etc/default/registry
+    owner: root
+    group: root
+    mode: '0664'
+  register: env_registry
+
+- name: Create Registry UI env
+  copy:
+    src: registry-ui.defaults
+    dest: /etc/default/registry-ui
+    owner: root
+    group: root
+    mode: '0664'
+  register: env_ui
+
+- name: Setup Registry service unit file
+  template:
+    src: registry.service.j2
+    dest: /etc/systemd/system/registry.service
+    owner: root
+    group: root
+    mode: '0664'
+  register: unit_registry
+
+- name: Setup Registry UI service unit file
+  template:
+    src: registry-ui.service.j2
+    dest: /etc/systemd/system/registry-ui.service
+    owner: root
+    group: root
+    mode: '0664'
+  register: unit_ui
+
+- name: Reload daemons
+  command: systemctl daemon-reload
+  when: unit_registry.changed or unit_ui.changed
+
+- name: Start Registry
+  service:
+    name: registry
+    state: restarted
+    enabled: yes
+  when: config_registry.changed or env_registry.changed or unit_registry.changed
+
+- name: Start Registry UI
+  service:
+    name: registry-ui
+    state: restarted
+    enabled: yes
+  when: env_ui.changed or unit_ui.changed
