@@ -1,0 +1,4 @@
+REGISTRY_TITLE=Raspter Docker Registry
+NGINX_PROXY_PASS_URL=http://registry.home:5000
+SINGLE_REGISTRY=true
+DELETE_IMAGES=true

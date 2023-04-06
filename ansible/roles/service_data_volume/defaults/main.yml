@@ -7,3 +7,4 @@ dirs:
   - consul
   - nomad
   - kibana
+  - registry
