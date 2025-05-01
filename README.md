@@ -12,28 +12,29 @@ IP: 192.168.100.101
 DNS: raspter01.home
 Functions:
 - Storage (service-data-volume.home)
-- InfluxDB (influxdb.home)
-- ElasticSearch (elasticsearch.home)
+- InfluxDB (http://influxdb.home:8086/)
+- ElasticSearch (http://elasticsearch.home:9200)
 
 ### Raspter 2
 MAC: e4:5f:01:57:85:5d
 IP: 192.168.100.102
 DNS: raspter02.home
 Functions:
-- Vault server (vault.home)
-- Docker registry (registry.home)
-- Consul server (consul.home)
+- Vault server (http://vault.home:8200/ui/)
+- Docker registry (http://registry.home:5000)
+- Consul server (http://consul.home:8500/ui/)
 
 ### Raspter 3
 MAC: e4:5f:01:53:17:e6
 IP: 192.168.100.103
 DNS: raspter03.home
 Functions:
-- Nomad server (nomad-server.home)
+- Nomad server (http://nomad-server.home:4646/ui/)
+- Grafana (http://grafana.home:3000/)
 
 ### Raspter 4
 MAC: e4:5f:01:53:0f:b6
 IP: 192.168.100.104
 DNS: raspter04.home
 Functions:
-- General Purpose Node
+- Kibana (http://kibana.home:5601)
