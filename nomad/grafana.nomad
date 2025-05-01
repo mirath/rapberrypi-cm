@@ -1,7 +1,7 @@
 job "grafana" {
   meta {
     # https://github.com/hashicorp/nomad/issues/3093
-    force_restart = "asdf"
+    force_restart = "a"
   }
 
   type = "service"
