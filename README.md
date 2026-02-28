@@ -2,7 +2,13 @@
 
 Configuration management for the Raspberry Pi cluster
 
-## Authentication
+## Prerequisites
+- ansible package (not only ansible-core, you need "ansible")
+- Python packages
+  - hvac (Vault SDK)
+  - passlib
+
+### Authentication
 You need to setup Vault credentials via the env vars `ANSIBLE_HASHI_VAULT_ROLE_ID` and `ANSIBLE_HASHI_VAULT_SECRET_ID`. Values should be KeePass.
 
 ## Instance directory

@@ -1,4 +1,4 @@
-nomad_version: 1.3.5
+nomad_version: 1.9.3
 data_directory: /opt/nomad
 systemd_mount_unit: opt-nomad
 data_subdirectory: "{{'server' if is_nomad_server else ''}}"

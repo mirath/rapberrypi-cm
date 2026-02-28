@@ -1,9 +1,4 @@
 job "grafana" {
-  meta {
-    # https://github.com/hashicorp/nomad/issues/3093
-    force_restart = "a"
-  }
-
   type = "service"
 
   datacenters = ["home"]
@@ -38,6 +33,11 @@ job "grafana" {
 
     task "grafana.server" {
       driver = "docker"
+
+      resources {
+        cpu = 1000
+        memory = 1024
+      }
 
       restart {
         attempts = 5
@@ -87,7 +87,7 @@ EOT
       }
 
       config {
-        image = "grafana/grafana:9.1.5"
+        image = "grafana/grafana:12.3.3"
         ports = ["web"]
       }
 
